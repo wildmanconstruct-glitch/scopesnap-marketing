@@ -125,6 +125,19 @@
     @media(max-width:700px){.ss-store-links{justify-content:center;gap:8px}.ss-store-links img{height:36px}.ss-store-links .ss-play-badge img{height:52px;margin:-8px}}
     @media(prefers-reduced-motion:reduce){.ss-store-links a{transition:none}}
   </style>
+<style>
+  body.site-setout .ss-demo{padding:clamp(48px,7vw,92px) 0;text-align:center;scroll-margin-top:12px}
+  body.site-setout .ss-demo h2{font-family:'DM Sans',var(--ff-b);font-stretch:normal;font-weight:750;font-size:clamp(30px,4vw,54px);line-height:1.12;letter-spacing:-.035em;text-transform:none;margin:0;color:var(--ink)}
+  .ss-demo-subtitle{font-size:clamp(15px,2vw,19px);color:#55524c;margin:12px 0 26px}
+  .ss-demo-frame{position:relative;aspect-ratio:16/9;width:100%;max-width:1000px;margin-inline:auto;border-radius:14px;background:#211b16;box-shadow:0 18px 46px rgba(14,14,13,.18);isolation:isolate}
+  .ss-demo-poster,.ss-demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;border-radius:inherit;overflow:hidden}
+  .ss-demo-poster picture,.ss-demo-poster img{display:block;width:100%;height:100%;object-fit:cover}
+  .ss-demo-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(54px,8vw,88px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#f8f5ef;color:#2d241c;box-shadow:0 6px 24px #0005;border:1px solid #fff8;transition:background .18s ease}
+  .ss-demo-poster:hover .ss-demo-play-icon{background:#fff}
+  .ss-demo-duration{position:absolute;bottom:12px;right:12px;background:#0e0e0de6;color:#fff;border-radius:5px;padding:4px 9px;font:500 12px/1.3 var(--ff-m)}
+  .ss-demo-fallback{margin:12px 0 0;font-size:13px}.ss-demo-fallback a{color:#55524c;text-decoration:underline}
+  @media(prefers-reduced-motion:reduce){.ss-demo-play-icon{transition:none}}
+  </style>
 </head>
 <body class="site-setout">
 
@@ -191,7 +204,7 @@
   <p class="so-mono so-eyebrow">Site scoping app · Built in the Adelaide Hills</p>
   <h1 id="site-title" class="so-display">Walk the site.<br><span>Leave with the scope.</span></h1>
   <p class="so-lead">Photos, voice notes and measurements, captured room by room. Turned into a client scope and an internal site report.</p>
-  <div class="so-actions"><a class="btn-primary" href="https://app.scopesnap.com.au/?signup=1" data-track="cta-start-trial">Start 14-day free trial <span aria-hidden="true">→</span></a></div>
+  <div class="so-actions"><a class="btn-primary" href="https://app.scopesnap.com.au/?signup=1" data-track="cta-start-trial">Start 14-day free trial <span aria-hidden="true">→</span></a><a class="btn-ghost ss-demo-hero" href="#video-demo" id="ss-demo-hero" data-track="demo-hero-click"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch demo</a></div>
   <div class="ss-store-links" aria-label="Download the ScopeSnap mobile app">
     <a href="https://apps.apple.com/au/app/scopesnap/id6825007163" target="_blank" rel="noopener noreferrer" data-track="download-app-store" aria-label="Download ScopeSnap on the App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
     <a class="ss-play-badge" href="https://play.google.com/store/apps/details?id=com.au.scopesnap.app" target="_blank" rel="noopener noreferrer" data-track="download-google-play" aria-label="Get ScopeSnap on Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="155" height="60" loading="lazy"></a>
@@ -225,6 +238,25 @@
     <span class="so-live-stop"></span>
    </span>
   </span>
+ </div>
+</section>
+
+<!-- SCOPE SNAP VIDEO DEMO -->
+<section id="video-demo" class="so-light ss-demo" aria-labelledby="ss-demo-title">
+ <div class="wrap">
+  <h2 id="ss-demo-title">See ScopeSnap in action.</h2>
+  <p class="ss-demo-subtitle">Watch a site visit become two reports.</p>
+  <div class="ss-demo-frame" id="ss-demo-frame">
+   <a class="ss-demo-poster" id="ss-demo-play" href="https://youtu.be/dOzSNGgMWlI" aria-label="Play the 45-second ScopeSnap demo with sound" data-track="demo-video-play-click">
+    <picture>
+     <source srcset="/public/scopesnap-video-thumbnail.webp" type="image/webp">
+     <img src="/public/scopesnap-video-thumbnail.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+    </picture>
+    <span class="ss-demo-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="ss-demo-duration" aria-hidden="true">0:45</span>
+   </a>
+  </div>
+  <p class="ss-demo-fallback"><a href="https://youtu.be/dOzSNGgMWlI" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
  </div>
 </section>
 
@@ -883,6 +915,44 @@ function setBilling(mode) {
   window.addEventListener('scroll',refresh,{passive:true});
   window.addEventListener('resize',refresh,{passive:true});
   refresh();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  const section=document.getElementById('video-demo');
+  const hero=document.getElementById('ss-demo-hero');
+  const poster=document.getElementById('ss-demo-play');
+  const frame=document.getElementById('ss-demo-frame');
+  if(!section||!hero||!poster||!frame)return;
+  function start(){
+    if(frame.querySelector('iframe'))return;
+    const player=document.createElement('iframe');
+    player.title='ScopeSnap product demonstration';
+    player.src='https://www.youtube-nocookie.com/embed/dOzSNGgMWlI?autoplay=1&mute=0&playsinline=1&rel=0';
+    player.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    frame.replaceChildren(player);
+  }
+  poster.addEventListener('click',function(event){
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    start();
+  });
+  hero.addEventListener('click',function(event){
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // iOS (including iPad desktop UA) can block sound in newly created embeds.
+    // Leave the facade visible on these devices for an explicit play gesture.
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    section.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});
+    if(!ios&&!frame.querySelector('iframe')){
+      start();
+      if(window.va)window.va('event',{name:'demo-video-play-click'});
+    }
+  });
 })();
 </script>
 </body>
