@@ -23,14 +23,14 @@
   /* Sound familiar: one swipeable row instead of six stacked cards. */
   .so-familiar .so-familiar-intro { display: none; }
   .so-familiar .so-familiar-grid { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; grid-template-columns: none !important; }
+    margin: 0; padding: 4px 0 14px; scrollbar-width: none; grid-template-columns: none !important; }
   .so-familiar .so-familiar-grid::-webkit-scrollbar { display: none; }
   .so-familiar .so-familiar-card { flex: 0 0 80%; scroll-snap-align: start; min-height: 0; }
 
   /* Workflow: five short lines and a link to the full walkthrough. */
   .so-workflow .wf-grid { display: none !important; }
   .so-workflow .so-section-head p { display: none; }
-  .m-steps ol { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(0,0,0,.12); }
+  .m-steps ol { list-style: none; margin: 8px 0 0; padding: 0; }
   .m-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.12); }
   .m-steps li > span { color: #b07a2f; font-size: 12px; padding-top: 3px; letter-spacing: .08em; }
   .m-steps strong { display: block; font-size: 16px; font-weight: 600; margin-bottom: 3px; }
