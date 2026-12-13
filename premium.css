@@ -73,3 +73,6 @@
   footer .footer-col a { min-height: 36px; font-size: 14px; }
   footer .footer-bottom { font-size: 10px; line-height: 1.6; }
 }
+
+/* NEW tag inside workflow chips */
+.wf-new { margin-left: 6px; font-size: 9px; letter-spacing: .12em; color: #141413; background: #c49a3c; padding: 1px 5px; vertical-align: 1px; font-weight: 600; }
