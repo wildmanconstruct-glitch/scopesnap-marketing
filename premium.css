@@ -1,0 +1,57 @@
+/* Premium pass: price guide showcase, quieter small print, calmer footer. */
+.pg-show { padding: 112px 0; }
+.pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 72px; align-items: center; }
+.pg-eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .14em; color: #8a6a2c; }
+.pg-eyebrow em { font-style: normal; color: #141413; background: #c49a3c; padding: 3px 7px; font-size: 10px; letter-spacing: .12em; }
+.pg-show h2 { margin: 16px 0 20px; }
+.pg-show h2 span { color: #b07a2f; }
+.pg-lead { font-size: 18px; line-height: 1.6; max-width: 520px; margin: 0 0 28px; opacity: .8; }
+.pg-points { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 16px; max-width: 520px; }
+.pg-points li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.55; color: rgba(20,20,19,.75); }
+.pg-points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: #c49a3c; }
+.pg-points strong { color: #141413; font-weight: 600; }
+.pg-link { margin-top: 0; }
+
+.pg-card { margin: 0; background: #141413; color: #f2ece4; padding: 28px 28px 22px; box-shadow: 0 30px 60px rgba(20,20,19,.25), 0 2px 0 #c49a3c inset; }
+.pg-card-head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; color: #c49a3c; padding-bottom: 18px; border-bottom: 1px solid rgba(242,236,228,.12); }
+.pg-likely { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0 6px; }
+.pg-likely span { font-size: 11px; letter-spacing: .14em; color: rgba(242,236,228,.6); }
+.pg-likely strong { font-family: var(--fd, inherit); font-size: 56px; line-height: 1; letter-spacing: -.02em; color: #e3b866; font-weight: 800; }
+.pg-range { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 0 20px; border-bottom: 1px solid rgba(242,236,228,.12); }
+.pg-range span { display: block; font-size: 10px; letter-spacing: .14em; color: rgba(242,236,228,.55); }
+.pg-range b { font-size: 16px; font-weight: 600; }
+.pg-range > div:last-child { text-align: right; }
+.pg-bar { position: relative; height: 6px; background: rgba(242,236,228,.1); }
+.pg-bar i { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(196,154,60,.35), #c49a3c 48%, rgba(196,154,60,.35)); }
+.pg-bar u { position: absolute; top: -5px; width: 2px; height: 16px; background: #f2ece4; }
+.pg-rows { list-style: none; margin: 0; padding: 6px 0 0; }
+.pg-rows li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(242,236,228,.07); font-size: 14px; }
+.pg-rows li span { color: rgba(242,236,228,.85); }
+.pg-rows li b { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; min-width: 116px; }
+.pg-rows em { font-style: normal; font-family: var(--fm, ui-monospace, monospace); font-size: 9.5px; letter-spacing: .12em; padding: 2px 6px; }
+.pg-rows em.ai { color: #e3b866; border: 1px solid rgba(196,154,60,.45); }
+.pg-rows em.rule { color: #141413; background: #c49a3c; }
+.pg-card figcaption { margin-top: 16px; font-size: 10px; letter-spacing: .14em; color: rgba(242,236,228,.45); }
+
+.pricing-footnote { font-size: 13px; opacity: .7; }
+.pricing-footnote a { color: inherit; }
+
+@media (max-width: 960px) {
+  .pg-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 767px) {
+  .pg-show { padding: 64px 0; }
+  .pg-lead { font-size: 16px; }
+  .pg-points li { font-size: 15px; }
+  .pg-card { padding: 22px 18px 18px; margin: 0 -4px; }
+  .pg-likely strong { font-size: 44px; }
+  .pg-rows li { font-size: 13px; gap: 8px; }
+  .pg-rows li b { min-width: 0; }
+
+  /* Calmer footer on phones: brand line, two short link columns, small print. */
+  footer .so-footer-details p:last-child { display: none; }
+  footer .footer-inner { gap: 28px; padding-top: 48px; padding-bottom: 28px; }
+  footer .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  footer .footer-col a { min-height: 36px; font-size: 14px; }
+  footer .footer-bottom { font-size: 10px; line-height: 1.6; }
+}
