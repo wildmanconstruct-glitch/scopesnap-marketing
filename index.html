@@ -139,6 +139,7 @@
   @media(max-width:700px){body.site-setout .so-hero .so-actions .ss-demo-hero{width:100%;justify-content:space-between}}
   @media(prefers-reduced-motion:reduce){.ss-demo-play-icon{transition:none}}
   </style>
+<link rel="stylesheet" href="/mobile-home.css?v=1"/>
 </head>
 <body class="site-setout">
 
@@ -206,7 +207,7 @@
   <p class="so-mono so-eyebrow">Site scoping app · Built in the Adelaide Hills</p>
   <h1 id="site-title" class="so-display">Walk the site.<br><span>Leave with the scope.</span></h1>
   <p class="so-lead">Photos, voice notes and measurements, captured room by room. Turned into a client scope and an internal site report.</p>
-  <div class="so-actions"><a class="btn-primary" href="https://app.scopesnap.com.au/?signup=1" data-track="cta-start-trial">Start 14-day free trial <span aria-hidden="true">→</span></a><a class="btn-ghost ss-demo-hero" href="#video-demo" id="ss-demo-hero" data-track="demo-hero-click">Watch demo <span aria-hidden="true">→</span></a></div>
+  <div class="so-actions"><a class="btn-primary" href="https://app.scopesnap.com.au/?signup=1" data-track="cta-start-trial">Start 14-day free trial <span aria-hidden="true">→</span></a><a class="btn-ghost ss-demo-hero" href="#video-demo" id="ss-demo-hero" data-track="demo-hero-click">Watch demo <span aria-hidden="true">→</span></a><a class="btn-ghost m-only m-hero-pricing" href="#pricing" data-track="mobile-hero-pricing">See pricing <span aria-hidden="true">→</span></a></div>
   <div class="ss-store-links" aria-label="Download the ScopeSnap mobile app">
     <a href="https://apps.apple.com/au/app/scopesnap/id6825007163" target="_blank" rel="noopener noreferrer" data-track="download-app-store" aria-label="Download ScopeSnap on the App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
     <a class="ss-play-badge" href="https://play.google.com/store/apps/details?id=com.au.scopesnap.app" target="_blank" rel="noopener noreferrer" data-track="download-google-play" aria-label="Get ScopeSnap on Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="155" height="60" loading="lazy"></a>
@@ -295,7 +296,17 @@
     <h2 class="so-display">FROM FIRST VISIT<br>TO FINISHED REPORT.</h2>
     <p>One job, start to finish. Start your way, capture on site, answer what matters, review, then send the reports.</p>
   </header>
-  <div class="wf-grid">
+  <div class="m-only m-steps">
+          <ol>
+            <li><span class="so-mono">01</span><div><strong>Start your way</strong><p>Quick Create on site, or full setup. Plans optional.</p></div></li>
+            <li><span class="so-mono">02</span><div><strong>Capture on site</strong><p>Photos, voice notes and AR measurements, room by room.</p></div></li>
+            <li><span class="so-mono">03</span><div><strong>Answer what matters</strong><p>Site questions for each room, so nothing gets missed.</p></div></li>
+            <li><span class="so-mono">04</span><div><strong>Review</strong><p>Check the AI draft. Edit anything before it goes out.</p></div></li>
+            <li><span class="so-mono">05</span><div><strong>Send the reports</strong><p>Client scope and internal report, with your logo.</p></div></li>
+          </ol>
+          <a class="m-link" href="/how-it-works">See the full walkthrough <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="wf-grid">
    <ol class="wf-steps" id="wf-steps" aria-label="Five steps from job creation to completed reports">
      <li class="wf-step is-active" data-step="1">
        <span class="wf-label">STEP 1 — START</span>
@@ -385,7 +396,7 @@
   <div class="so-section-head so-dark-head">
    <span class="so-mono">03 — REPORTS</span>
    <h2 id="so-report-title" class="so-display">Reports worth<br>your name.</h2>
-   <p>One site visit. Two clear reports: one for your client and one for your team. Explore every page below.</p>
+   <p>One site visit. Two clear reports: a scope for your client, and an internal report for your team with the plans and an AI price guide. Explore every page below.</p>
   </div>
   <div class="so-report-layout">
    <div class="so-report-paper">
@@ -499,7 +510,8 @@
     })();
     </script>
     <p class="pricing-footnote">All prices are in Australian dollars (AUD) and exclude applicable taxes. Australian GST is added when applicable; taxes for New Zealand customers depend on customer and tax status. Your free trial includes 5 jobs plus a sample job, with Starter features. After your trial, every paid plan includes unlimited jobs and AI, subject to fair use. When your 14-day trial ends, your account pauses. Your jobs, photos and reports stay saved. Choose a plan any time to pick up where you left off. The plans above apply after your trial. Paid plans renew automatically each month or year until you cancel. Cancel online any time.</p>
-    <section class="so-pricing-calc" id="pricing-calculator" aria-labelledby="roi-title">
+    <button type="button" class="m-only m-calc-toggle" aria-controls="pricing-calculator" aria-expanded="false"><span>What's your time worth?</span><span class="so-mono">WORK IT OUT +</span></button>
+<section class="so-pricing-calc" id="pricing-calculator" aria-labelledby="roi-title">
       <div class="so-calc-intro"><h3 id="roi-title">WHAT'S YOUR TIME WORTH?</h3><p>Move the sliders to match how you work.</p></div>
       <div class="so-calc-body">
         <div class="so-calc-inputs">
@@ -554,7 +566,7 @@
         <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Does ScopeSnap price or quote the job?
           <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
-        <div class="faq-a"><p>ScopeSnap captures the proposed work; it does not calculate your job price. You can export an Existing vs Proposed scope-item CSV for use alongside your quoting tools.</p></div>
+        <div class="faq-a"><p>ScopeSnap gives you an AI price guide: low, likely and high, broken into trades and materials, using your own pricing rules. It goes in your internal report by default. It's a guide to check, not a quote, and you can show the totals on the client report if you choose.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Can I use my building company logo?
@@ -624,7 +636,8 @@
       </div>
 
     </div>
-  </div>
+  <button type="button" class="m-only m-faq-more" aria-expanded="false">More questions <span aria-hidden="true">+</span></button>
+</div>
 </section>
 <!-- ── GET STARTED ── -->
 <section class="so-final" id="get-started"><div class="wrap"><p class="so-mono so-eyebrow">Next site visit</p><h2 class="so-display">Your next scope<br><span>starts on site.</span></h2><div class="so-actions"><a href="https://app.scopesnap.com.au/?signup=1" class="btn-primary" data-track="cta-start-trial">Start 14-day free trial <span aria-hidden="true">→</span></a><a href="/contact.html" class="btn-ghost">Talk to us</a></div>
@@ -967,5 +980,15 @@ function setBilling(mode) {
 })();
 </script>
 <script>document.addEventListener("click",function(e){document.querySelectorAll(".login-menu details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
+<script>
+(function(){
+  var mq=window.matchMedia('(max-width: 767px)');
+  if(mq.matches){var d=document.getElementById('plan-comparison'); if(d) d.removeAttribute('open');}
+  var t=document.querySelector('.m-calc-toggle'), c=document.getElementById('pricing-calculator');
+  if(t&&c) t.addEventListener('click',function(){var o=c.classList.toggle('m-open'); t.setAttribute('aria-expanded',o); t.querySelector('.so-mono').textContent=o?'HIDE −':'WORK IT OUT +';});
+  var f=document.querySelector('.m-faq-more'), fs=document.getElementById('faq');
+  if(f&&fs) f.addEventListener('click',function(){fs.classList.add('m-all'); f.remove();});
+})();
+</script>
 </body>
 </html>
