@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/shared.css?v=17"/>
+  <link rel="stylesheet" href="/shared.css?v=18"/>
   <link rel="stylesheet" href="/brand-sync.css?v=20261014task5b"/>
   <link rel="stylesheet" href="/site-polish.css?v=20261014aa"/>
 </head>
@@ -46,7 +46,7 @@
       <li><a href="/how-it-works">How it works</a></li>
       <li><a href="/#reports">Reports</a></li><li><a href="/#pricing">Pricing</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="https://app.scopesnap.com.au/">Log in</a></li>
+      <li class="login-menu"><details><summary>Log in</summary><div class="login-pop"><a href="https://app.scopesnap.com.au/"><strong>Open the app</strong><span>Jobs, scopes and reports</span></a><a href="/billing"><strong>Billing &amp; plan</strong><span>Change plan, add users, invoices</span></a></div></details></li>
     </ul>
     <a href="https://app.scopesnap.com.au/?signup=1" class="btn-primary nav-cta" data-track="cta-start-trial">Start free trial <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-label="Open menu" aria-expanded="false">
@@ -59,7 +59,8 @@
   <a href="/#reports">Reports</a>
   <a href="/#pricing">Pricing</a>
   <a href="/contact">Contact</a>
-  <a href="https://app.scopesnap.com.au/">Log in</a>
+  <a href="https://app.scopesnap.com.au/">Log in to the app</a>
+  <a href="/billing">Billing &amp; plan</a>
   <a href="https://app.scopesnap.com.au/?signup=1" class="mobile-cta" data-track="cta-start-trial">Start free trial &#8594;</a>
 </div>
 <main>
@@ -132,10 +133,7 @@
             <tr><th scope="row">Users included</th><td>1</td><td>3</td><td>8</td></tr>
             <tr><th scope="row">Jobs per month</th><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td></tr>
             <tr><th scope="row">Saved photos per job</th><td>20</td><td>40</td><td>60</td></tr>
-            <tr><th scope="row">Photo analyses per job</th><td>25</td><td>50</td><td>75</td></tr>
-            <tr><th scope="row">Voice recordings per job</th><td>10</td><td>15</td><td>20</td></tr>
-            <tr><th scope="row">Photo analyses per month</th><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td></tr>
-            <tr><th scope="row">Plan Scans and price guides per month</th><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td></tr>
+            <tr><th scope="row">AI (photo analysis, voice, reports, Plan Scans, price guides)</th><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td><td>Unlimited (fair use)</td></tr>
             <tr><th scope="row">Storage</th><td>10 GB</td><td>50 GB</td><td>200 GB</td></tr>
           </tbody>
         </table></div>
@@ -144,12 +142,12 @@
         <p>Review the total and any applicable tax at checkout. Increasing a seat quantity charges the prorated increase immediately; reducing it applies a prorated credit to a future seat invoice. Changing between monthly and annual seat billing starts a new billing period immediately. Stripe applies credit for unused paid time and charges any amount due; credits are not automatically refunded in cash. Remove team members using the seats before reducing the allowance. Setting the seat quantity to zero cancels renewal at the end of its paid billing period. Cancelling extra seats alone does not cancel your main plan or start data deletion. Seat add-ons are cancelled when the main subscription ends. Cancellation and refund rights above also apply.</p>
 
         <h2>Photo, voice and AI allowances</h2>
-        <p>Starter / Professional / Business allow 20 / 40 / 60 saved photos, 25 / 50 / 75 photo analyses and 10 / 15 / 20 voice recordings per job. The photo-analysis allowance includes 5 / 10 / 15 extra analyses for retakes. Deleting a photo frees a saved-photo slot but does not refund completed AI analyses. Uploaded plans and documents count toward storage but do not consume photo slots. The app limits each recording to five minutes; the server also caps audio upload size and processing requests. Voice processing allows up to two passes per included recording. Each job includes three generations of each report (the first version and two updates), three briefings, three Scope Checks, three scope-item breakdowns and one Plan Scan. There is no company-wide monthly cap on jobs or AI beyond the fair use policy below; one Plan Scan is included per job. Per-job AI limits do not reset monthly. Failed provider requests are released from the displayed allowance, but repeated failed attempts are capped. Saved reports can be reopened or downloaded without using AI.</p>
+        <p>Starter / Professional / Business allow 20 / 40 / 60 saved photos and 25 / 50 / 75 photo analyses per job. Every paid plan allows 30 voice recordings per job. The photo-analysis allowance includes 5 / 10 / 15 extra analyses for retakes. Deleting a photo frees a saved-photo slot but does not refund completed AI analyses. Uploaded plans and documents count toward storage but do not consume photo slots. The app limits each recording to five minutes; the server also caps audio upload size and processing requests. Voice processing allows up to two passes per included recording. As per-job safety limits, each job allows up to 10 AI drafts of each report (client and internal), 10 briefings, 10 Scope Checks, 10 scope-item breakdowns, 10 price guides and 5 Plan Scans. There is no company-wide monthly cap on jobs or AI beyond the fair use policy below. Per-job AI limits do not reset monthly. Failed provider requests are released from the displayed allowance, but repeated failed attempts are capped. Saved reports can be reopened or downloaded without using AI.</p>
         <p>Extra job packs are no longer offered, because every paid plan includes unlimited jobs. Any existing pack continues until the end of its paid period and is not renewed.</p>
         <h2 id="fair-use">Fair use policy</h2>
         <p>Unlimited jobs and AI (including photo analysis, voice processing, reports, Plan Scans, Scope Checks and price guides) are provided for your company's own normal business use by its users. Unusually high, automated or shared use, such as reselling access, running scripts or bots, or creating jobs for other businesses, is not normal use.</p>
         <p>To keep ScopeSnap fast and fair for everyone, we apply a monthly fair-use ceiling set well above typical use. If your account reaches it, creating new jobs or AI requests may be paused until the next month. Your existing jobs, photos and reports remain available. If your business genuinely needs more, contact us and we will discuss options such as an Enterprise plan.</p>
-        <p>Per-job limits still apply on every plan, for example the number of report regenerations, briefings and Scope Checks per job, the photo limit per job and the recording length limit. These keep individual jobs fast and are not affected by the monthly fair-use ceiling.</p>
+        <p>Per-job safety limits still apply on every plan, as set out under Photo, voice and AI allowances (for example 10 AI drafts of each report and 30 voice recordings per job), along with the photo limit per job and the recording length limit. These keep individual jobs fast and are not affected by the monthly fair-use ceiling.</p>
         <p>Where practical, we will contact your account administrator before pausing use under this policy. We may adjust the fair-use ceiling from time to time; we will give at least 30 days' notice by email before lowering it.</p>
 
         <h2 id="plan-changes-2026-12">Plan changes from 12 December 2026</h2>
@@ -249,6 +247,7 @@
   </div>
 </footer>
 <script src="/shared.js?v=12"></script>
+<script>document.addEventListener("click",function(e){document.querySelectorAll(".login-menu details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
 </body>
 </html>
 

@@ -92,7 +92,7 @@
   <link rel="preload" as="image" href="/images/workflow/wf-01-start.webp?v=20261127-130" media="(min-width:1160px)" fetchpriority="low"/>
   <link rel="preload" as="image" href="/images/workflow/wf-02-capture.webp?v=20261127-130" media="(min-width:1160px)" fetchpriority="low"/>
   <link rel="stylesheet" href="/shared-critical.css?v=20261012fast2"/>
-  <link rel="stylesheet" href="/shared.css?v=17" media="print" onload="this.media='all'"/>
+  <link rel="stylesheet" href="/shared.css?v=18" media="print" onload="this.media='all'"/>
   <link rel="stylesheet" href="/premium-showcase.css?v=20261010setout2" media="print" onload="this.media='all'"/>
 
   <link rel="stylesheet" href="/brand-critical.css?v=20261012mobile1"/>
@@ -163,7 +163,7 @@
       <li><a href="/how-it-works">How it works</a></li>
       <li><a href="#reports">Reports</a></li><li><a href="#pricing">Pricing</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="https://app.scopesnap.com.au/">Log in</a></li>
+      <li class="login-menu"><details><summary>Log in</summary><div class="login-pop"><a href="https://app.scopesnap.com.au/"><strong>Open the app</strong><span>Jobs, scopes and reports</span></a><a href="/billing"><strong>Billing &amp; plan</strong><span>Change plan, add users, invoices</span></a></div></details></li>
     </ul>
     <a href="https://app.scopesnap.com.au/?signup=1" class="btn-primary nav-cta" data-track="cta-start-trial">Start free trial <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-label="Open menu" aria-expanded="false">
@@ -176,7 +176,8 @@
   <a href="#reports">Reports</a>
   <a href="#pricing">Pricing</a>
   <a href="/contact">Contact</a>
-  <a href="https://app.scopesnap.com.au/">Log in</a>
+  <a href="https://app.scopesnap.com.au/">Log in to the app</a>
+  <a href="/billing">Billing &amp; plan</a>
   <a href="https://app.scopesnap.com.au/?signup=1" class="mobile-cta" data-track="cta-start-trial">Start free trial &#8594;</a>
 </div>
 
@@ -476,16 +477,12 @@
         <div class="plan-table-wrap" role="region" aria-label="Plan allowance comparison"><table class="plan-table"><caption>Paid plan allowances, shared across your company</caption><thead><tr><th scope="col">Included allowance</th><th scope="col">Starter</th><th scope="col">Professional</th><th scope="col">Business</th></tr></thead><tbody>
         <tr><th scope="row">Users included</th><td data-plan="Starter">1</td><td data-plan="Professional">3</td><td data-plan="Business">8</td></tr>
         <tr><th scope="row">Extra users</th><td data-plan="Starter">—</td><td data-plan="Professional">$29/mo</td><td data-plan="Business">$25/mo</td></tr>
-        <tr><th scope="row">Jobs per month</th><td data-plan="Starter">Unlimited*</td><td data-plan="Professional">Unlimited*</td><td data-plan="Business">Unlimited*</td></tr>
+        <tr><th scope="row">Jobs</th><td data-plan="Starter">Unlimited*</td><td data-plan="Professional">Unlimited*</td><td data-plan="Business">Unlimited*</td></tr>
+        <tr><th scope="row">AI: photo analysis, voice, reports, Plan Scans, price guides</th><td data-plan="Starter">Unlimited*</td><td data-plan="Professional">Unlimited*</td><td data-plan="Business">Unlimited*</td></tr>
         <tr><th scope="row">Photos per job</th><td data-plan="Starter">20</td><td data-plan="Professional">40</td><td data-plan="Business">60</td></tr>
-        <tr><th scope="row">AI photo analyses per job</th><td data-plan="Starter">25</td><td data-plan="Professional">50</td><td data-plan="Business">75</td></tr>
-        <tr><th scope="row">AI photo analyses per month</th><td data-plan="Starter">Unlimited*</td><td data-plan="Professional">Unlimited*</td><td data-plan="Business">Unlimited*</td></tr>
-        <tr><th scope="row">Voice notes per job</th><td data-plan="Starter">10</td><td data-plan="Professional">15</td><td data-plan="Business">20</td></tr>
         <tr><th scope="row">Storage</th><td data-plan="Starter">10 GB</td><td data-plan="Professional">50 GB</td><td data-plan="Business">200 GB</td></tr>
-        <tr><th scope="row">Client and internal reports</th><td data-plan="Starter">Both + 2 updates each</td><td data-plan="Professional">Both + 2 updates each</td><td data-plan="Business">Both + 2 updates each</td></tr>
-        <tr><th scope="row">Plan Scans and price guides</th><td data-plan="Starter">Unlimited*</td><td data-plan="Professional">Unlimited*</td><td data-plan="Business">Unlimited*</td></tr>
         </tbody></table></div>
-        <p>*Fair use: unlimited jobs and AI are for your company's own normal business use. Unusually high or automated use may be limited to keep ScopeSnap fast and fair for everyone. Extra storage: 100 GB for $10/month. Prices are in AUD and exclude any applicable tax.</p>
+        <p>*Fair use: unlimited jobs and AI are for your company's own normal business use. Unusually high or automated use may be limited to keep ScopeSnap fast and fair for everyone. Per-job safety limits apply (see Terms). Extra storage: 100 GB for $10/month. Prices are in AUD and exclude any applicable tax.</p>
         <p><a href="/terms">Full allowance details in our Terms →</a></p>
       </div></details>
     </div>
@@ -969,5 +966,6 @@ function setBilling(mode) {
   });
 })();
 </script>
+<script>document.addEventListener("click",function(e){document.querySelectorAll(".login-menu details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
 </body>
 </html>

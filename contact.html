@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/shared.css?v=17"/>
+  <link rel="stylesheet" href="/shared.css?v=18"/>
   <link rel="stylesheet" href="/brand-sync.css?v=20261014task5b"/>
   <link rel="stylesheet" href="/site-polish.css?v=20261014aa"/>
 </head>
@@ -44,7 +44,7 @@
       <li><a href="/how-it-works">How it works</a></li>
       <li><a href="/#reports">Reports</a></li><li><a href="/#pricing">Pricing</a></li>
       <li><a href="/contact" aria-current="page">Contact</a></li>
-      <li><a href="https://app.scopesnap.com.au/">Log in</a></li>
+      <li class="login-menu"><details><summary>Log in</summary><div class="login-pop"><a href="https://app.scopesnap.com.au/"><strong>Open the app</strong><span>Jobs, scopes and reports</span></a><a href="/billing"><strong>Billing &amp; plan</strong><span>Change plan, add users, invoices</span></a></div></details></li>
     </ul>
     <a href="https://app.scopesnap.com.au/?signup=1" class="btn-primary nav-cta" data-track="cta-start-trial">Start free trial <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-label="Open menu" aria-expanded="false">
@@ -57,7 +57,8 @@
   <a href="/#reports">Reports</a>
   <a href="/#pricing">Pricing</a>
   <a href="/contact" aria-current="page">Contact</a>
-  <a href="https://app.scopesnap.com.au/">Log in</a>
+  <a href="https://app.scopesnap.com.au/">Log in to the app</a>
+  <a href="/billing">Billing &amp; plan</a>
   <a href="https://app.scopesnap.com.au/?signup=1" class="mobile-cta" data-track="cta-start-trial">Start free trial &#8594;</a>
 </div>
 
@@ -271,5 +272,6 @@ document.getElementById('contactForm').addEventListener('submit', async function
   }
 });
 </script>
+<script>document.addEventListener("click",function(e){document.querySelectorAll(".login-menu details[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
 </body>
 </html>
