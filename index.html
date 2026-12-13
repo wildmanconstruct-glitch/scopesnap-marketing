@@ -140,7 +140,7 @@
   @media(prefers-reduced-motion:reduce){.ss-demo-play-icon{transition:none}}
   </style>
 <link rel="stylesheet" href="/mobile-home.css?v=6"/>
-<link rel="stylesheet" href="/premium.css?v=5"/>
+<link rel="stylesheet" href="/premium.css?v=6"/>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1102,20 +1102,11 @@ function setBilling(mode) {
     frame.replaceChildren(player);
     if(observer)observer.disconnect();
   }
-  if(touch){
-    if('IntersectionObserver' in window){
-      observer=new IntersectionObserver(function(entries){
-        if(entries.some(function(entry){return entry.isIntersecting;}))start(false);
-      },{rootMargin:'600px 0px',threshold:0});
-      observer.observe(frame);
-    }else{
-      start(false);
-    }
-  }
+  // Load the YouTube player only when someone taps play: it is about 1 MB of script.
   poster.addEventListener('click',function(event){
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    start(!touch);
+    start(true);
   });
   hero.addEventListener('click',function(event){
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;

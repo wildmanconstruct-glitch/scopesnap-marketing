@@ -15,23 +15,23 @@
 
 .pg-card { margin: 0; background: #141413; color: #f2ece4; padding: 24px 24px 18px; box-shadow: 0 30px 60px rgba(20,20,19,.25), 0 2px 0 #c49a3c inset; font-variant-numeric: tabular-nums; }
 .pg-card-head { display: flex; justify-content: space-between; gap: 12px; font-size: 10.5px; letter-spacing: .14em; color: #c49a3c; padding-bottom: 16px; border-bottom: 1px solid rgba(242,236,228,.12); }
-.pg-card-head span:last-child { color: rgba(242,236,228,.5); }
+.pg-card-head span:last-child { color: rgba(242,236,228,.72); }
 .pg-tiles { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; padding: 18px 0 8px; }
 .pg-tiles > div { border: 1px solid rgba(242,236,228,.12); padding: 10px 12px; }
-.pg-tiles span { display: block; font-size: 10px; letter-spacing: .14em; color: rgba(242,236,228,.55); margin-bottom: 4px; }
+.pg-tiles span { display: block; font-size: 10px; letter-spacing: .14em; color: rgba(242,236,228,.72); margin-bottom: 4px; }
 .pg-tiles b { font-size: 18px; font-weight: 600; }
 .pg-tiles .pg-tile-likely { border-color: #c49a3c; background: rgba(196,154,60,.1); }
 .pg-tiles .pg-tile-likely b { font-size: 24px; color: #e3b866; font-weight: 800; }
-.pg-gst { margin: 0 0 14px; font-size: 10px; letter-spacing: .12em; color: rgba(242,236,228,.5); }
+.pg-gst { margin: 0 0 14px; font-size: 10px; letter-spacing: .12em; color: rgba(242,236,228,.72); }
 .pg-split-bar { display: flex; height: 8px; gap: 2px; }
 .pg-split-bar i:nth-child(1), .pg-split-key span:nth-child(1) i { background: #c49a3c; }
 .pg-split-bar i:nth-child(2), .pg-split-key span:nth-child(2) i { background: #8c7a5a; }
 .pg-split-bar i:nth-child(3), .pg-split-key span:nth-child(3) i { background: #4d4a44; }
-.pg-split-key { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 9.5px; letter-spacing: .12em; color: rgba(242,236,228,.65); }
+.pg-split-key { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 9.5px; letter-spacing: .12em; color: rgba(242,236,228,.76); }
 .pg-split-key i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: -1px; }
 .pg-table { margin-top: 16px; }
 .pg-th, .pg-table li, .pg-total { display: grid; grid-template-columns: 1fr 52px 56px 52px; gap: 6px; align-items: center; }
-.pg-th { font-size: 9.5px; letter-spacing: .12em; color: rgba(242,236,228,.5); padding: 8px 0; border-bottom: 1px solid rgba(242,236,228,.12); }
+.pg-th { font-size: 9.5px; letter-spacing: .12em; color: rgba(242,236,228,.72); padding: 8px 0; border-bottom: 1px solid rgba(242,236,228,.12); }
 .pg-th b, .pg-table li b, .pg-total b { text-align: right; font-weight: 500; }
 .pg-group { margin: 12px 0 2px; font-size: 9.5px; letter-spacing: .14em; color: #c49a3c; }
 .pg-table ul { list-style: none; margin: 0; padding: 0; }
@@ -46,7 +46,7 @@
 .pg-check { margin-top: 14px; border: 1px dashed rgba(227,184,102,.6); padding: 10px 12px; }
 .pg-check span { font-size: 9.5px; letter-spacing: .14em; color: #e3b866; }
 .pg-check p { margin: 4px 0 0; font-size: 13px; color: rgba(242,236,228,.85); }
-.pg-card figcaption { margin-top: 14px; font-size: 9.5px; letter-spacing: .14em; color: rgba(242,236,228,.45); }
+.pg-card figcaption { margin-top: 14px; font-size: 9.5px; letter-spacing: .14em; color: rgba(242,236,228,.66); }
 
 .pricing-footnote { font-size: 13px; opacity: .7; }
 .pricing-footnote a { color: inherit; }
