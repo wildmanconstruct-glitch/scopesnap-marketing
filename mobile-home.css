@@ -58,3 +58,13 @@
 .ss-demo-new { display: flex; gap: 10px; align-items: baseline; justify-content: center; flex-wrap: wrap;
   max-width: 620px; margin: 14px auto 0; font-size: 15px; line-height: 1.5; text-align: center; opacity: .85; }
 .ss-demo-new .so-mono { font-size: 11px; letter-spacing: .12em; color: #fff; background: #b07a2f; padding: 3px 7px; }
+
+/* NEW: price guide announcement bar in the hero (desktop and mobile). */
+.so-new-bar { display: inline-flex; align-items: center; gap: 12px; margin: 18px 0 4px; padding: 10px 14px 10px 10px; max-width: 560px;
+  background: rgba(196,154,60,.12); border: 1px solid rgba(196,154,60,.55); color: #f2ece4; text-decoration: none;
+  font-size: 14px; line-height: 1.45; transition: background .2s, border-color .2s; }
+.so-new-bar:hover, .so-new-bar:focus-visible { background: rgba(196,154,60,.2); border-color: #c49a3c; }
+.so-new-bar .so-mono { flex-shrink: 0; font-size: 11px; letter-spacing: .12em; color: #141413; background: #c49a3c; padding: 4px 7px; font-weight: 600; }
+.so-new-bar strong { color: #e3b866; font-weight: 600; }
+.so-new-bar .so-new-arrow { flex-shrink: 0; color: #c49a3c; font-size: 16px; }
+@media (max-width: 767px) { .so-new-bar { display: flex; margin: 16px 0 6px; } }
