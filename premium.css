@@ -1,16 +1,17 @@
 /* Premium pass: price guide showcase, quieter small print, calmer footer. */
-.pg-show { padding: 112px 0; }
+.pg-show { padding: 104px 0; }
 .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 72px; align-items: center; }
 .pg-eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .14em; color: #8a6a2c; }
 .pg-eyebrow em { font-style: normal; color: #141413; background: #c49a3c; padding: 3px 7px; font-size: 10px; letter-spacing: .12em; }
-.pg-show h2 { margin: 16px 0 20px; }
+.pg-show h2 { margin: 16px 0 20px; color: #141413; }
 .pg-show h2 span { color: #b07a2f; }
 .pg-lead { font-size: 18px; line-height: 1.6; max-width: 520px; margin: 0 0 28px; opacity: .8; }
 .pg-points { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 16px; max-width: 520px; }
 .pg-points li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.55; color: rgba(20,20,19,.75); }
 .pg-points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: #c49a3c; }
 .pg-points strong { color: #141413; font-weight: 600; }
-.pg-link { margin-top: 0; }
+.pg-link { display: inline-flex; gap: 8px; font-weight: 600; font-size: 15px; color: #141413; text-decoration: none; border-bottom: 1.5px solid #c49a3c; padding-bottom: 3px; }
+.pg-link:hover { color: #8a6a2c; }
 
 .pg-card { margin: 0; background: #141413; color: #f2ece4; padding: 28px 28px 22px; box-shadow: 0 30px 60px rgba(20,20,19,.25), 0 2px 0 #c49a3c inset; }
 .pg-card-head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; color: #c49a3c; padding-bottom: 18px; border-bottom: 1px solid rgba(242,236,228,.12); }
