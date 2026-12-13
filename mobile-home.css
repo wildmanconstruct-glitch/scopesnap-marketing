@@ -53,3 +53,8 @@
   .m-faq-more { display: block; width: 100%; margin-top: 18px; padding: 16px; background: transparent; color: inherit;
     border: 1px solid currentColor; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; opacity: .85; }
 }
+
+/* "New" note under the demo video (desktop and mobile). */
+.ss-demo-new { display: flex; gap: 10px; align-items: baseline; justify-content: center; flex-wrap: wrap;
+  max-width: 620px; margin: 14px auto 0; font-size: 15px; line-height: 1.5; text-align: center; opacity: .85; }
+.ss-demo-new .so-mono { font-size: 11px; letter-spacing: .12em; color: #fff; background: #b07a2f; padding: 3px 7px; }
