@@ -10,6 +10,16 @@
   .so-hero .so-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .so-hero .so-actions a { justify-content: center; }
 
+
+  /* Hero ends after the badges; the demo video carries the visuals. */
+  .so-hero .so-hero-photo { display: none !important; }
+  .so-hero > .wrap { padding-bottom: 56px !important; }
+
+  /* Reports: the two choices and the pages, without the extra notes. */
+  .so-reports .rv-switch-description, .so-reports .rv-reading-note,
+  .so-reports .so-report-view-only { display: none !important; }
+  .so-reports .rv-switch-heading { margin-bottom: 8px; }
+
   /* Sound familiar: one swipeable row instead of six stacked cards. */
   .so-familiar .so-familiar-intro { display: none; }
   .so-familiar .so-familiar-grid { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
