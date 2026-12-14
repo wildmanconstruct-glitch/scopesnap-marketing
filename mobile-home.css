@@ -68,3 +68,19 @@
 .so-new-bar strong { color: #e3b866; font-weight: 600; }
 .so-new-bar .so-new-arrow { flex-shrink: 0; color: #c49a3c; font-size: 16px; }
 @media (max-width: 767px) { .so-new-bar { display: flex; margin: 16px 0 6px; } }
+
+/* Phone order: show what they get, then pricing, before the workflow detail. */
+@media (max-width: 767px) {
+  main { display: flex; flex-direction: column; }
+  main > .so-hero { order: 1; }
+  main > #video-demo { order: 2; }
+  main > .so-origin { order: 3; }
+  main > #reports { order: 4; }
+  main > #price-guide { order: 5; }
+  main > #pricing { order: 6; }
+  main > #why { order: 7; }
+  main > #features { order: 8; }
+  main > #voice-demo { order: 9; }
+  main > #faq { order: 10; }
+  main > #get-started { order: 11; }
+}
