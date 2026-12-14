@@ -119,3 +119,8 @@
   .pgp-steps h2, .pgp-features h2, .pgp-faq h2 { margin-bottom: 28px; }
   .pgp-faq-item summary { font-size: 16px; }
 }
+
+/* Homepage: compact price guide card */
+#price-guide .pg-table ul { margin-top: 4px; }
+#price-guide .pg-lead { margin-bottom: 24px; }
+.pg-card figcaption a { color: #e3b866; text-decoration: none; border-bottom: 1px solid rgba(227,184,102,.5); }
