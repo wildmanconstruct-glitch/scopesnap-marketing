@@ -127,3 +127,8 @@
 
 .pricing-demo { margin: 10px 0 0; font-size: 15px; }
 .pricing-demo a { color: #141413; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid #c49a3c; padding-bottom: 2px; }
+
+/* Nav: Book a demo (secondary, outlined) */
+.nav-links a.nav-demo { color: var(--text); border: 1px solid rgba(196,154,60,.6); padding: 7px 12px; transition: border-color .2s, background .2s; }
+.nav-links a.nav-demo:hover { border-color: #c49a3c; background: rgba(196,154,60,.12); }
+@media (min-width: 768px) and (max-width: 1080px) { .nav-links a.nav-demo { padding: 6px 9px; } }
