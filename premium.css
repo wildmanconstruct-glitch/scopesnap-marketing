@@ -124,3 +124,6 @@
 #price-guide .pg-table ul { margin-top: 4px; }
 #price-guide .pg-lead { margin-bottom: 24px; }
 .pg-card figcaption a { color: #e3b866; text-decoration: none; border-bottom: 1px solid rgba(227,184,102,.5); }
+
+.pricing-demo { margin: 10px 0 0; font-size: 15px; }
+.pricing-demo a { color: #141413; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid #c49a3c; padding-bottom: 2px; }
