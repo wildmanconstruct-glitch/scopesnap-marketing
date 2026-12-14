@@ -132,3 +132,5 @@
 .nav-links a.nav-demo { color: var(--text); border: 1px solid rgba(196,154,60,.6); padding: 7px 12px; transition: border-color .2s, background .2s; }
 .nav-links a.nav-demo:hover { border-color: #c49a3c; background: rgba(196,154,60,.12); }
 @media (min-width: 768px) and (max-width: 1080px) { .nav-links a.nav-demo { padding: 6px 9px; } }
+
+.mobile-menu a[data-track="book-demo-mobile-menu"] { color: #e3b866; font-weight: 600; }
