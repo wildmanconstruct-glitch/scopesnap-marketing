@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const html = await readFile(new URL('../billing.html', import.meta.url), 'utf8');
-const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('// ---- Init ----'));
 async function page() {
  const nodes=new Map(), requests=[];
  const element=id=>{if(!nodes.has(id))nodes.set(id,{style:{},handlers:{},textContent:'',value:'',disabled:false,classList:{add(){},remove(){},toggle(){},contains(){return false;}},addEventListener(k,v){this.handlers[k]=v;}});return nodes.get(id);};

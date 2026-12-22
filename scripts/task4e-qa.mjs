@@ -78,7 +78,7 @@ for(const [width,height] of [[1440,900],[375,812],[390,844]]){
  }));
  check(subtitleClearance.every(gap=>gap>=0),'Subtitle overlaps first allowance: '+JSON.stringify(subtitleClearance));
 
- check(polish.rows.length===15&&polish.rows.every(row=>row.height>=row.lineHeight+8),'Plan allowance text must have breathing room and aligned dividers: '+JSON.stringify(polish.rows));
+ check(polish.rows.length===12&&polish.rows.every(row=>row.height>=row.lineHeight+8),'Plan allowance text must have breathing room and aligned dividers: '+JSON.stringify(polish.rows));
 
  if(width===1440||width===390){
    const oldRate=await page.locator('#roiRate').inputValue();
@@ -87,15 +87,15 @@ for(const [width,height] of [[1440,900],[375,812],[390,844]]){
    await page.locator('#roiRate').evaluate((el,n)=>{el.value=n;el.dispatchEvent(new Event('input',{bubbles:true}))},oldRate);
  }
 
- let q=await state(page);check((await page.locator('#roiLogins').inputValue())==='1','Default grouped tier must be 2–3');check(q.plan==='Professional · $119/month'&&q.hours==='12 hrs'&&q.value==='$900/month'&&q.ratio.includes('7.6×')&&q.recommended.join()==='1','Calculator defaults '+JSON.stringify(q));
+ let q=await state(page);check((await page.locator('#roiLogins').inputValue())==='1','Default grouped tier must be 2–3');check(q.plan==='Professional · $169/month'&&q.hours==='12 hrs'&&q.value==='$900/month'&&q.ratio.includes('5.3×')&&q.recommended.join()==='1','Calculator defaults '+JSON.stringify(q));
  if(width===390||width===1440){
   await page.locator('#pricing').screenshot({path:'qa-task4e/pricing-default-'+width+'.png'});
   await page.locator('#enterprise').screenshot({path:'qa-task4e/enterprise-'+width+'.png'});
  }
- await selectLogins(page,0);q=await state(page);check(q.plan==='Starter · $59/month'&&q.ratio.includes('15.3×')&&q.recommended.join()==='0','Starter case '+JSON.stringify(q));
- await setVisits(page,20);q=await state(page);check(q.plan==='Business · $249/month'&&q.recommended.join()==='2','Visits decide '+JSON.stringify(q));
- await setVisits(page,8);await selectLogins(page,2);q=await state(page);check(q.plan==='Business · $249/month'&&q.recommended.join()==='2','Logins decide '+JSON.stringify(q));
- await selectLogins(page,0);await setVisits(page,45);q=await state(page);check(q.plan.includes('2 packs')&&q.plan.includes('$367/month')&&q.recommended.join()==='2','Extra jobs '+JSON.stringify(q));
+ await selectLogins(page,0);q=await state(page);check(q.plan==='Starter · $79/month'&&q.ratio.includes('11.4×')&&q.recommended.join()==='0','Starter case '+JSON.stringify(q));
+ await setVisits(page,20);q=await state(page);check(q.plan==='Starter · $79/month'&&q.recommended.join()==='0','Jobs are unlimited, so visits do not change the plan '+JSON.stringify(q));
+ await setVisits(page,8);await selectLogins(page,2);q=await state(page);check(q.plan==='Business · $299/month'&&q.recommended.join()==='2','Logins decide '+JSON.stringify(q));
+ await selectLogins(page,0);await setVisits(page,45);q=await state(page);check(q.plan==='Starter · $79/month'&&q.recommended.join()==='0','No job packs at high volume '+JSON.stringify(q));
  if(width===390||width===1440)await page.locator('#pricing-calculator').screenshot({path:'qa-task4e/calculator-45-'+width+'.png'});
  await selectLogins(page,3);q=await state(page);check(q.extra.includes('extra users from $25/mo each'),'Extra user note '+JSON.stringify(q));
  await setVisits(page,140);q=await state(page);check(q.plan.includes('Enterprise')&&q.ratio.includes('Talk to us')&&q.recommended.length===0,'Enterprise case '+JSON.stringify(q));

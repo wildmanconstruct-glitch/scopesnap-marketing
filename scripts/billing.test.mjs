@@ -6,7 +6,7 @@ import vm from 'node:vm';
 // Run the real billing-page script with network and DOM boundaries stubbed.
 // No production account, payment or email is used.
 const html = await readFile(new URL('../billing.html', import.meta.url), 'utf8');
-const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('// ---- Init ----'));
 async function page() {
   const nodes = new Map();
   function element(id) {

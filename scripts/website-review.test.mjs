@@ -16,19 +16,22 @@ const voice=section('<section class="so-voice" id="voice-demo"','<!-- APP-EXPORT
 for(const phrase of ['RECORDED ON SITE — BATHROOM','Brushed nickel tapware throughout','walk-in shower with semi-frameless screen'])assert(voice.includes(phrase),'Missing voice copy '+phrase);
 const why=section('<section class="so-light so-familiar" id="why"','<!-- WORKFLOW -->');
 assert.equal((why.match(/class="so-familiar-card"/g)||[]).length,6);
-for(const label of ['01 — WORKFLOW','02 — VOICE TO SCOPE','03 — REPORTS','04 — PRICING','05 — FAQ'])assert(home.includes(label),'Missing section number '+label);
+for(const label of ['HOW IT WORKS','VOICE TO SCOPE','REPORTS','PRICING','FAQ'])assert(home.includes('so-mono">'+label+'<'),'Missing section label '+label);
 const pricing=section('<section class="section" id="pricing"','<!-- ── FAQ ── -->');
 for(const phrase of [
 'Every site visit costs you time, fuel and advertising. ScopeSnap makes sure it turns into a scope you can send.',
 'Try Starter free for 14 days. 5 jobs plus a sample job. No credit card.',
 
-'8 jobs a month','15 jobs a month','30 jobs a month','EXTRA USERS $29/MO','EXTRA USERS $25/MO',
+'$79<span','$169<span','$299<span','<li>1 user</li>','<li>3 users included</li>','<li>8 users included</li>',
+'<td data-plan="Professional">$29/mo</td>','<td data-plan="Business">$25/mo</td>','*Fair use: unlimited jobs and AI',
 '100 GB for $10/month','Full allowance details in our Terms →','SWIPE TO COMPARE PLANS',
 'data-plan-dot="Professional"','id="roiLogins"','max="3"','RECOMMENDED FOR YOU'
 ])assert(pricing.includes(phrase),'Missing pricing fact '+phrase);
 const cardRows=[...pricing.matchAll(/<ul class="price-list">([\s\S]*?)<\/ul>/g)];
 assert.equal(cardRows.length,3);
-for(const row of cardRows)assert.equal((row[1].match(/<li>/g)||[]).length,5,'Exactly five card allowance lines');
+for(const row of cardRows)assert.equal((row[1].match(/<li>/g)||[]).length,4,'Exactly four card allowance lines');
+assert.equal((pricing.match(/<li>Unlimited jobs and AI\*<\/li>/g)||[]).length,3,'Unlimited jobs and AI on every plan');
+assert(!/\d+ jobs a month/.test(home),'No old monthly job caps');
 assert((pricing.match(/<div class="price-card/g)||[]).length===3);
 assert(!pricing.includes('data-roi-plan=')&&!pricing.includes('id="savings"'),'Old calculator removed');
 for(const id of ['roiSlider','roiHours','roiRate','roiPlan','roiBreakeven','roiTrial','pricing-cards','pricing-calculator'])assert(pricing.includes('id="'+id+'"'),'Missing pricing widget '+id);
@@ -36,9 +39,10 @@ assert(pricing.includes('min="1" max="60" step="1" value="8"'),'Visits slider 1�
 assert(pricing.includes('min="0.5" max="3" step="0.5" value="1.5"'),'Hours slider');
 assert(pricing.includes('min="40" max="150" step="5" value="75"'),'Rate slider');
 assert(css.includes('scroll-snap-type:x mandatory')&&css.includes('#pricing .so-pricing-header{display:grid'),'Compact responsive pricing');
-const compare=pricing.match(/<details class="pricing-details" id="plan-comparison">([\s\S]*?)<\/details>/);
-assert(compare&&!compare[0].includes('id="plan-comparison" open'),'Comparison collapsed');
-assert.equal((compare[0].match(/<tr><th scope="row">/g)||[]).length,8);
+const compare=pricing.match(/<details class="pricing-details" id="plan-comparison" open>([\s\S]*?)<\/details>/);
+assert(compare,'Plan comparison present');
+assert(pricing.includes('function layout(event){detail.open=!event.matches;}'),'Comparison open on desktop, collapsed on phones');
+assert.equal((compare[0].match(/<tr><th scope="row">/g)||[]).length,6);
 const ent=pricing.slice(pricing.indexOf('id="enterprise"'));
 assert(ent.includes('Need something larger? Unlimited users, onboarding and custom setup for multi-office builders.'));
 assert(ent.includes('href="/contact"')&&ent.includes('Talk to us →'),'Enterprise CTA');
@@ -48,9 +52,9 @@ console.log('Site Set-Out and Task 4E homepage regression checks passed.');
 
 /* Task 5: exact FAQ, final action and verified footer facts. */
 const faq=section('<section class="section" id="faq"','<!-- ── GET STARTED ── -->');
-assert(faq.includes('05 — FAQ')&&faq.includes('Can my whole team use it?'),"Task 5 FAQ label and team question");
+assert(faq.includes('so-mono">FAQ<')&&faq.includes('Can my whole team use it?'),"Task 5 FAQ label and team question");
 const titles=[...faq.matchAll(/<button class="faq-q"/g)];
-assert.equal(titles.length,10,"Ten FAQ questions");
+assert.equal(titles.length,12,"Twelve FAQ questions");
 assert(faq.includes("What kinds of jobs does it handle?"),"Job types FAQ");
 assert(faq.indexOf('Can my whole team use it?')>faq.indexOf('Can I use my building company logo?')&&faq.indexOf('Can my whole team use it?')<faq.indexOf('Does it work with no signal on site?'),"Team FAQ is fourth");
 assert(faq.includes('Yes. Starter includes 1 user, Professional 3 and Business 8, and you can add extra users. Most teams only need logins for the people doing site visits and sales. Everyone else gets the finished PDF reports.'),"Team FAQ exact copy");
@@ -72,7 +76,8 @@ for(const p of ["contact","terms"]){const page=read(p+".html");assert(page.inclu
 // How it works must show the exact same five-step workflow as the homepage.
 {
   const hiw=read('how-it-works.html');
-  const grab=html=>{const s=html.indexOf('<section class="so-light so-workflow wf" id="features">');assert(s>=0,'Workflow section missing');return html.slice(s,html.indexOf('</section>',s));};
+  const grab=html=>{const s=html.indexOf('<section class="so-light so-workflow wf" id="features">');assert(s>=0,'Workflow section missing');return html.slice(s,html.indexOf('</section>',s)).replace(/<div class="m-only m-steps">[\s\S]*?<\/a>\s*<\/div>\s*/,'');};
+  // The homepage also carries a short phone-only step list that links to this page.
   assert.equal(grab(hiw),grab(home),'How it works workflow has drifted from the homepage workflow; copy #features from index.html');
   console.log('How it works workflow matches the homepage.');
 }
