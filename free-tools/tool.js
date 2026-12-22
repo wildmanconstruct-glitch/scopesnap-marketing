@@ -69,10 +69,11 @@
         doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || ink);
         doc.splitTextToSize(clean(t), width).forEach(function (line) { room(lead); doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || ink); doc.text(line, x, y); y += lead; });
       }
-      doc.setFillColor(20, 20, 19); doc.rect(0, 0, W, 34, 'F'); doc.setFillColor(196, 154, 60); doc.rect(0, 34, W, 1.2, 'F');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(242, 236, 228); doc.text(clean(title), L, 17);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(227, 184, 102); doc.text('Made with the free tools at scopesnap.com.au', L, 25);
-      y = 45;
+      /* Deliberately plain, so nobody takes it for a report from the ScopeSnap app. */
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor.apply(doc, ink); doc.text(clean(title), L, 22);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, grey); doc.text('Basic copy from a free web form at scopesnap.com.au. Not a ScopeSnap app report.', L, 28.5);
+      doc.setDrawColor(150, 146, 138); doc.setLineWidth(0.3); doc.line(L, 33, R, 33);
+      y = 41;
       put((job ? job + '  |  ' : '') + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }), L, 10.5, 'normal', grey, R - L, 6);
       y += 2;
       var api = {
@@ -99,7 +100,7 @@
       body(api);
       room(24); y += 4;
       put('Walk the site. Leave with the scope.', L, 12, 'bold', ink, R - L, 6);
-      put('ScopeSnap turns your photos, voice notes and measurements into client and internal reports. Free for 14 days, no credit card: scopesnap.com.au', L, 10, 'normal', grey, R - L, 5);
+      put('This came from a free web form. The ScopeSnap app turns your photos, voice notes and measurements into client and internal reports with your logo. Free for 14 days, no credit card: scopesnap.com.au', L, 10, 'normal', grey, R - L, 5);
       var n = doc.getNumberOfPages();
       for (var p = 1; p <= n; p++) {
         doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, grey);
@@ -214,7 +215,7 @@
       var kids = [
         el('span', { class: 'so-mono pg-eyebrow', text: 'FREE USES DONE' }),
         el('h2', { class: 'so-display', text: 'That’s your two free scopes.' }),
-        el('p', { text: 'ScopeSnap does this on site for every room: photos, voice notes and measurements in, a finished scope and a price guide out. Try it free for 14 days. No credit card.' }),
+        el('p', { text: 'This was the basic web form. The ScopeSnap app works from your photos, voice notes and measurements on site, and gives you client and internal reports and a price guide. Try it free for 14 days. No credit card.' }),
         ctas('limit')
       ];
       if (/\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) kids.push(el('button', { type: 'button', class: 'ft-quiet', text: 'Preview only: reset free uses', onclick: function () { put(USES, 0); out.replaceChildren(); show(form); } }));
@@ -244,7 +245,7 @@
       });
       var again = el('button', { type: 'button', class: 'ft-quiet', text: 'Start a new scope', onclick: function () { put(SAVE, null); track('new'); generatorReset(); } });
       var box = el('section', { class: 'ft-result', 'aria-label': 'Your scope of works' }, [
-        el('div', { class: 'ft-result-head' }, [el('span', { class: 'so-mono', text: 'YOUR SCOPE' }), el('h2', { class: 'so-display', text: tool.name }), st.job ? el('p', { text: st.job }) : null]),
+        el('div', { class: 'ft-result-head' }, [el('span', { class: 'so-mono', text: 'FREE WEB FORM RESULT' }), el('h2', { class: 'so-display', text: tool.name }), st.job ? el('p', { text: st.job }) : null]),
         el('div', { class: 'ft-trades' }, r.scope.map(function (s) { return el('div', { class: 'ft-trade' }, [el('h3', { text: s.trade }), ul(s.lines)]); })),
         st.notes ? el('div', { class: 'ft-trade' }, [el('h3', { text: 'Notes' }), el('p', { class: 'ft-notes', text: st.notes })]) : null,
         flags.length || todo.length ? el('div', { class: 'ft-check' }, [
@@ -260,7 +261,7 @@
           el('div', {}, [el('strong', { text: 'Price guide' }), el('span', { text: 'Included with your ScopeSnap subscription' }), el('small', { text: 'Example image only. This job has not been priced.' })])]),
         el('div', { class: 'ft-actions' }, [pdf[0], again]), pdf[1],
         el('p', { class: 'ft-small', text: 'You can change your answers above and update this scope without using another free go. Guide only: check everything before you quote.' }),
-        el('div', { class: 'ft-upsell' }, [el('h3', { text: 'Do this on site, for every room.' }), el('p', { text: 'ScopeSnap builds the scope from your photos, voice notes and measurements while you walk the job.' }), ctas('result')])
+        el('div', { class: 'ft-upsell' }, [el('h3', { text: 'The app does far more than this.' }), el('p', { text: 'This is a basic list from a form. The ScopeSnap app drafts the scope from your photos, voice notes and measurements, then makes client and internal reports with your logo.' }), el('p', {}, [el('a', { class: 'pg-link', href: '#real-app', text: 'See the real app ↓' })]), ctas('result')])
       ]);
       out.replaceChildren(box); show(box);
     }
