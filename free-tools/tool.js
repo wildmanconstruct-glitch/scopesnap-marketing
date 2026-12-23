@@ -7,6 +7,15 @@
   var LIMIT = 2, USES = 'ss_free_uses', SAVE = 'ss_free_' + KIND;
   var TRIAL = 'https://app.scopesnap.com.au/?signup=1', DEMO = 'https://calendly.com/hello-scopesnap/30min';
   var memory = {};
+  /* What the app adds. Keep these in line with what the app really does. */
+  var IN_APP = [
+    ['Site photos', 'take them on site and they go into each room of the report.'],
+    ['Voice notes and measurements', 'talk and measure as you walk, and it drafts the scope for you.'],
+    ['Your logo and every room', 'one branded report for the whole job, plus an internal report.'],
+    ['PC items and provisional sums', 'the allowances you record on the job are listed in your reports.'],
+    ['Costs builders miss', 'the price guide checks for things like site setup, waste, insurance, approvals and asbestos.'],
+    ['AI price guide', 'low, likely and high for each line, using your own margin and on-costs.']
+  ];
 
   function get(k, d) {
     try { var v = localStorage.getItem(k); return v == null ? (k in memory ? memory[k] : d) : JSON.parse(v); }
@@ -44,16 +53,16 @@
   }
 
   /* ── PDF ── */
-  var pdfLib;
-  function loadPdf() {
-    if (window.jspdf) return Promise.resolve();
-    if (!pdfLib) pdfLib = new Promise(function (ok, bad) {
-      var s = el('script', { src: '/vendor/jspdf-4.2.1.umd.min.js' });
-      s.onload = ok; s.onerror = function () { pdfLib = null; s.remove(); bad(new Error('PDF tool did not load')); };
-      document.head.appendChild(s);
+  var libs = {};
+  function load(src) {
+    if (!libs[src]) libs[src] = new Promise(function (ok, bad) {
+      var n = el('script', { src: src });
+      n.onload = ok; n.onerror = function () { delete libs[src]; n.remove(); bad(new Error('PDF tool did not load')); };
+      document.head.appendChild(n);
     });
-    return pdfLib;
+    return libs[src];
   }
+  function loadPdf() { return load('/vendor/jspdf-4.2.1.umd.min.js'); }
   function image(src) {
     return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; });
   }
@@ -61,7 +70,7 @@
   function clean(t) { return String(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/[^\n\x20-\x7e\xa0-\xff]/g, ''); }
 
   function makePdf(title, job, body, file) {
-    return Promise.all([loadPdf(), image('/free-tools/price-guide-blur.jpg')]).then(function (r) {
+    return loadPdf().then(function () {
       var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, L = 18, R = W - 18, y = 0;
       var ink = [20, 20, 19], gold = [176, 122, 47], grey = [105, 101, 94];
       function room(h) { if (y + h > 274) { doc.addPage(); y = 20; } }
@@ -85,17 +94,7 @@
           if (on) { doc.setDrawColor(176, 122, 47); doc.setLineWidth(0.7); doc.line(L + 0.8, y - 1.3, L + 1.6, y - 0.4); doc.line(L + 1.6, y - 0.4, L + 3.1, y - 2.5); }
           put(t, L + 7, 10.5, 'normal', ink, R - L - 7, 5.2); y += 1;
         },
-        amount: function (t) { room(8); var at = y; put(t, L, 10.5, 'normal', ink, 122, 5.2); doc.setFontSize(10.5); doc.setTextColor.apply(doc, grey); doc.text('$', 150, at); doc.setDrawColor(150, 146, 138); doc.setLineWidth(0.2); doc.line(154, at + 0.8, R, at + 0.8); y += 1.6; },
-        text: function (t) { put(t, L, 10.5, 'normal', ink, R - L, 5.2); y += 1; },
-        teaser: function () {
-          if (!r[1]) return;
-          var w = R - L, h = w * r[1].naturalHeight / r[1].naturalWidth; room(h + 22);
-          api.heading('Price guide'); doc.addImage(r[1], 'JPEG', L, y - 1, w, h);
-          doc.setFillColor(20, 20, 19); doc.rect(L + w / 2 - 50, y + h / 2 - 9, 100, 16, 'F');
-          doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(227, 184, 102); doc.text('Included with your ScopeSnap subscription', W / 2, y + h / 2 - 2.5, { align: 'center' });
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(242, 236, 228); doc.text('Example image only. This job has not been priced.', W / 2, y + h / 2 + 2.8, { align: 'center' });
-          y += h + 6;
-        }
+        text: function (t) { put(t, L, 10.5, 'normal', ink, R - L, 5.2); y += 1; }
       };
       body(api);
       room(24); y += 4;
@@ -110,6 +109,134 @@
       track('pdf');
     });
   }
+  /* ── REPORT ──
+   * Same page geometry, colours, type and card styles as the app's client report
+   * (src/components/reports/v2 in the app). Photo, logo and measurement slots are
+   * marked as app features so nobody mistakes this for the full version. */
+  function makeReport(d, file) {
+    return Promise.all([loadPdf(), load('/vendor/dm-sans-report.js'), image('/free-tools/price-guide-blur.jpg')]).then(function (res) {
+      var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      doc.addFileToVFS('DMSans.ttf', window.SSFonts.normal); doc.addFont('DMSans.ttf', 'DMSans', 'normal');
+      doc.addFileToVFS('DMSans-Bold.ttf', window.SSFonts.bold); doc.addFont('DMSans-Bold.ttf', 'DMSans', 'bold');
+      var L = 16, R = 194, W = 178, TOP = 25, BOTTOM = 277, y = 0;
+      var INK = [29, 28, 26], MUTED = [104, 99, 94], FAINT = [132, 125, 117], COPPER = [168, 109, 49], WASH = [247, 245, 242], HAIR = [224, 221, 217];
+      function step(size, lead) { return size * 0.352778 * (lead || 1.32); }
+      function font(size, bold, col) { doc.setFont('DMSans', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || INK); }
+      function write(t, x, yy, size, bold, col, align) { font(size, bold, col); doc.text(clean(t), x, yy, align ? { align: align } : undefined); }
+      function wrap(t, w, size, bold) { font(size, bold); return doc.splitTextToSize(clean(t), w); }
+      function hair(yy) { doc.setDrawColor.apply(doc, HAIR); doc.setLineWidth(0.2); doc.line(L, yy, R, yy); }
+      function camera(cx, cy, k) {
+        doc.setDrawColor.apply(doc, FAINT); doc.setLineWidth(0.45 * k);
+        doc.roundedRect(cx - 5 * k, cy - 3 * k, 10 * k, 7 * k, 1 * k, 1 * k, 'S'); doc.circle(cx, cy + 0.5 * k, 2 * k, 'S');
+        doc.line(cx - 2 * k, cy - 3 * k, cx - 1.2 * k, cy - 4.4 * k); doc.line(cx - 1.2 * k, cy - 4.4 * k, cx + 1.2 * k, cy - 4.4 * k); doc.line(cx + 1.2 * k, cy - 4.4 * k, cx + 2 * k, cy - 3 * k);
+      }
+      function page() {
+        doc.addPage(); write(d.biz || 'Scope of works', L, 14, 9.2, true); write('FREE VERSION', R, 14, 7.2, false, MUTED, 'right'); hair(18); y = TOP + 3;
+      }
+      function room(h) { if (y + h > BOTTOM) page(); }
+      function eyebrow(t, keep) { room(12 + keep); write(t.toUpperCase(), L, y, 8.2, true, COPPER); y += 7; }
+
+      /* Card that splits between pages, like the app's. Entries: string, or {head: string}. */
+      function card(title, entries, bullets) {
+        var size = 9.2, unit = step(size), i = 0, more = false;
+        var items = entries.map(function (e) { return { head: !!e.head, lines: wrap(e.head || e, W - (bullets ? 22 : 19), e.head ? 8.1 : size, !!e.head) }; });
+        var full = 17 + items.reduce(function (n, it) { return n + it.lines.length * unit + 1.2; }, 0);
+        if (full <= 85) room(full); else room(48);
+        while (i < items.length) {
+          var h = 0, from = i;
+          while (i < items.length) {
+            var need = items[i].lines.length * unit + 1.2, next = items[i].head && items[i + 1] ? items[i + 1].lines.length * unit + 1.2 : 0;
+            if (y + 16 + h + need + next > BOTTOM) break;
+            h += need; i++;
+          }
+          if (i === from) { page(); continue; }
+          h += 16; doc.setFillColor.apply(doc, WASH); doc.roundedRect(L, y - 4, W, h, 2.2, 2.2, 'F'); doc.setFillColor.apply(doc, COPPER); doc.rect(L, y - 4, 2.1, h, 'F');
+          write((title + (more ? ' (continued)' : '')).toUpperCase(), L + 7, y + 2, 8.1, true, COPPER);
+          var ty = y + 10;
+          items.slice(from, i).forEach(function (it) {
+            if (bullets && !it.head) { doc.setFillColor.apply(doc, COPPER); doc.circle(L + 9, ty - 0.9, 0.45, 'F'); }
+            it.lines.forEach(function (line) { write(line, L + (it.head || !bullets ? 7 : 13), ty, it.head ? 8.1 : size, it.head, it.head ? COPPER : INK); ty += unit; });
+            ty += 1.2;
+          });
+          y += h + 4;
+          if (i < items.length) { page(); more = true; }
+        }
+      }
+      function selections(rows) {
+        var size = 8, unit = step(size, 1.22), half = (W - 5) / 2, at = Math.ceil(rows.length / 2);
+        var cols = [rows.slice(0, at), rows.slice(at)].map(function (c) { return c.map(function (x) { return wrap(x[0] + ': ' + x[1], half - 13, size); }); });
+        var h = 14 + Math.max.apply(null, cols.map(function (c) { return c.reduce(function (n, l) { return n + l.length * unit + 2; }, 0); }));
+        room(h); doc.setFillColor.apply(doc, WASH); doc.roundedRect(L, y - 4, W, h, 2.2, 2.2, 'F'); write('RECORDED SELECTIONS', L + 7, y + 2, 8.1, true, COPPER);
+        cols.forEach(function (c, n) { var ty = y + 9; c.forEach(function (l) { l.forEach(function (line) { write(line, L + 7 + n * (half + 5), ty, size); ty += unit; }); ty += 2; }); });
+        y += h + 4;
+      }
+      function pair(cards) {
+        cards = cards.filter(function (c) { return c[1].length; });
+        if (cards.length < 2) { cards.forEach(function (c) { card(c[0], c[1], true); }); return; }
+        var w = (W - 5) / 2, size = 8.3, unit = step(size);
+        var sets = cards.map(function (c) { return c[1].map(function (t) { return wrap(t, w - 14, size); }); });
+        var h = 17 + Math.max.apply(null, sets.map(function (s) { return s.reduce(function (n, l) { return n + l.length * unit + 0.8; }, 0); }));
+        room(h);
+        sets.forEach(function (s, n) {
+          var x = L + n * (w + 5), ty = y + 12;
+          doc.setFillColor.apply(doc, WASH); doc.roundedRect(x, y, w, h, 2, 2, 'F'); doc.setFillColor.apply(doc, COPPER); doc.rect(x, y, 2, h, 'F');
+          write(cards[n][0].toUpperCase(), x + 6, y + 7, 8.2, true, COPPER);
+          s.forEach(function (l) { doc.setFillColor.apply(doc, COPPER); doc.circle(x + 6.5, ty - 0.9, 0.43, 'F'); l.forEach(function (line) { write(line, x + 10, ty, size); ty += unit; }); ty += 0.8; });
+        });
+        y += h + 8;
+      }
+
+      /* Cover */
+      doc.setFillColor(236, 233, 228); doc.rect(0, 0, 210, 106, 'F'); camera(105, 45, 1.9);
+      write('Your site photo goes here', 105, 65, 12, true, MUTED, 'center'); write('Photos are part of the ScopeSnap app', 105, 71, 9.2, false, MUTED, 'center');
+      write(d.biz || 'Your business name', L, 121, 15, true, d.biz ? INK : FAINT);
+      doc.setDrawColor.apply(doc, FAINT); doc.setLineWidth(0.25); doc.setLineDashPattern([1.2, 1.2], 0); doc.roundedRect(146, 112, 48, 13, 1.5, 1.5, 'S'); doc.setLineDashPattern([], 0);
+      write('YOUR LOGO', 170, 117.6, 7.6, true, MUTED, 'center'); write('In the ScopeSnap app', 170, 121.6, 7.2, false, MUTED, 'center');
+      y = 133; doc.setFillColor.apply(doc, COPPER); doc.rect(L, y - 7, 13, 1.4, 'F');
+      write('SCOPE OF WORKS · FREE VERSION', L, y, 8.2, true, COPPER); y += 11;
+      write(d.title, L, y, 25, true); y += 11.7;
+      if (d.job) wrap(d.job, W, 10).slice(0, 2).forEach(function (l) { write(l, L, y, 10); y += 5; });
+      hair(y + 3); y += 14;
+      var facts = [['Prepared for', d.client], ['Prepared by', d.biz], ['Issued', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })], ['Area', d.area]].filter(function (f) { return f[1]; });
+      facts.forEach(function (f, i) { var x = L + (i % 2) * 89, fy = y + Math.floor(i / 2) * 16; write(f[0].toUpperCase(), x, fy, 7.6, true, MUTED); write(wrap(f[1], 82, 9.2, true)[0], x, fy + 5, 9.2, true); });
+      y += Math.ceil(facts.length / 2) * 16 + 2;
+      doc.setFillColor.apply(doc, WASH); doc.roundedRect(L, y, W, 16, 2, 2, 'F'); doc.setFillColor.apply(doc, COPPER); doc.rect(L, y, 2.1, 16, 'F');
+      write('Scope for review before quoting. This is not a quotation or contract.', L + 7, y + 9, 8.5);
+      hair(265); write('Made with the free tool at scopesnap.com.au', L, 272, 8.8, true); write('No photos, voice notes, measurements or pricing in the free version.', L, 277, 7.2, false, MUTED);
+      write('SCOPE ONLY · NOT A QUOTATION', R, 272, 7.1, true, COPPER, 'right');
+
+      /* Room */
+      page();
+      eyebrow('Area 01 · Proposed works', 22); write(d.area, L, y, 18, true); y += 10.4; hair(y); y += 5;
+      write('Length, width and ceiling height: measured in the ScopeSnap app', L, y, 9, false, FAINT); y += 10;
+      card('Work to be included', d.scope.reduce(function (n, s) { return n.concat({ head: s.trade }, s.lines); }, []), true);
+      eyebrow('Site photographs', 48);
+      [0, 1, 2].forEach(function (i) {
+        var w = 56, x = L + i * 61; doc.setFillColor(236, 233, 228); doc.rect(x, y - 2, w, 38, 'F'); camera(x + w / 2, y + 14, 1);
+        write('Site photo', x + w / 2, y + 25, 8.3, true, MUTED, 'center'); write('0' + (i + 1) + ' / Added in the ScopeSnap app', x, y + 40, 7.2, false, MUTED);
+      });
+      y += 50;
+      if (d.picks.length) selections(d.picks);
+      if (d.notes) card('Site notes', d.notes.split('\n').filter(function (t) { return t.trim(); }), false);
+      pair([['Check before you quote', d.flags], ['To confirm', d.todo]]);
+      if (d.ex.length) card('Exclusions', d.ex, true);
+
+      /* What the app adds */
+      if (y > 88) page(); else y += 10;
+      eyebrow('In the ScopeSnap app', 22); write('What the full report includes', L, y, 18, true); y += 10.4; hair(y); y += 9;
+      IN_APP.forEach(function (x) { write(x[0], L, y, 9.2, true); wrap(x[1].charAt(0).toUpperCase() + x[1].slice(1), 112, 9.2).forEach(function (l, n) { write(l, 82, y + n * 4.3, 9.2); y += n ? 4.3 : 0; }); y += 4; hair(y); y += 6.5; });
+      if (res[2]) {
+        var h = W * res[2].naturalHeight / res[2].naturalWidth; y += 4; doc.addImage(res[2], 'JPEG', L, y, W, h);
+        doc.setFillColor(29, 28, 26); doc.rect(55, y + h / 2 - 9, 100, 18, 'F'); write('AI price guide: included with ScopeSnap', 105, y + h / 2 - 1, 10.5, true, [227, 184, 102], 'center'); write('Example image only. This job has not been priced.', 105, y + h / 2 + 4.5, 8, false, [242, 236, 228], 'center'); y += h + 12;
+      }
+      write('Try it free for 14 days. No credit card.', L, y, 14, true); y += 7; write('scopesnap.com.au', L, y, 10, true, COPPER); doc.link(L, y - 5, 45, 8, { url: 'https://scopesnap.com.au/' });
+
+      var n = doc.getNumberOfPages();
+      for (var p = 2; p <= n; p++) { doc.setPage(p); hair(284); write('Made with the free tool at scopesnap.com.au', L, 289, 7.2, false, MUTED); write('SCOPE ONLY · NOT A QUOTATION   ' + p + ' / ' + n, R, 289, 7.2, false, MUTED, 'right'); }
+      doc.save(file); track('pdf');
+    });
+  }
+
   function pdfButton(run) {
     var msg = el('p', { class: 'ft-msg', role: 'status' });
     var b = el('button', { type: 'button', class: 'btn-primary', text: 'Download PDF' });
@@ -174,7 +301,7 @@
 
   /* ── GENERATORS ── */
   function generator() {
-    var tool = F.tools[KIND], st = get(SAVE, null) || { job: '', notes: '', a: {} };
+    var tool = F.tools[KIND], st = get(SAVE, null) || { biz: '', client: '', job: '', notes: '', a: {} };
     var form = el('form', { class: 'ft-form', novalidate: true }), out = el('div', { class: 'ft-out' }), begun = false, blocks = [];
     var save = function () { put(SAVE, st); if (!begun) { begun = true; track('start'); } };
     var uses = function () { return get(USES, 0); };
@@ -227,41 +354,38 @@
       var a = answers(), r = tool.build(a), flags = tool.flags(a), todo = [];
       tool.groups.forEach(function (g) { g.q.forEach(function (q) { if (!q.plain && visible(q) && F.open(a[q.id] && a[q.id][0] === F.TBC ? null : a[q.id])) todo.push(q.l.replace(/\?$/, '')); }); });
       function ul(list, cls) { return el('ul', { class: cls || '' }, list.map(function (t) { return el('li', { text: t }); })); }
-      var amounts = r.pc.length || r.ps.length;
+      var picks = [];
+      tool.groups.forEach(function (g) { g.q.forEach(function (q) { var v = a[q.id], t = Array.isArray(v) ? v.join(', ') : v; if (t && t !== F.TBC) picks.push([{ layout: 'Layout', supply: 'Fixtures and tiles by', plumbing: 'Plumbing work', gas: 'Gas at property' }[q.id] || q.l.replace(/\?$/, '').replace(/ required$/, ''), t]); }); });
+      var area = KIND.charAt(0).toUpperCase() + KIND.slice(1), title = area + ' renovation';
       var pdf = pdfButton(function () {
-        return makePdf(tool.name, st.job, function (p) {
-          p.heading('Scope of works');
-          r.scope.forEach(function (s) { p.sub(s.trade); s.lines.forEach(p.line); });
-          if (st.notes) { p.sub('Notes'); p.text(st.notes); }
-          if (r.pc.length) { p.heading('Prime cost items'); r.pc.forEach(p.amount); }
-          if (r.ps.length) { p.heading('Provisional sums'); r.ps.forEach(p.amount); }
-          p.heading('Not included'); r.ex.forEach(p.line);
-          if (flags.length || todo.length) p.heading('Check before you quote');
-          flags.forEach(function (t) { p.box(t); });
-          if (todo.length) { p.sub('Still to confirm'); todo.forEach(function (t) { p.box(t); }); }
-          p.heading('Commonly missed'); tool.missed.forEach(function (t) { p.box(t); });
-          p.teaser();
-        }, (slug(st.job) ? slug(st.job) + '-' : '') + KIND + '-scope-of-works.pdf');
+        return makeReport({ biz: (st.biz || '').trim(), client: (st.client || '').trim(), job: st.job.trim(), notes: st.notes.trim(), title: title, area: area, scope: r.scope, ex: r.ex, flags: flags, todo: todo, picks: picks },
+          (slug(st.job) ? slug(st.job) + '-' : '') + KIND + '-scope-of-works.pdf');
       });
+      function slot(t, sub, cls) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = '<path d="M4 7h3.2l1.6-2.5h6.4L16.8 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="12.8" r="3.6"/>';
+        return el('div', { class: 'ft-slot ' + (cls || '') }, [svg, el('strong', { text: t }), el('span', { text: sub })]);
+      }
       var again = el('button', { type: 'button', class: 'ft-quiet', text: 'Start a new scope', onclick: function () { put(SAVE, null); track('new'); generatorReset(); } });
       var box = el('section', { class: 'ft-result', 'aria-label': 'Your scope of works' }, [
-        el('div', { class: 'ft-result-head' }, [el('span', { class: 'so-mono', text: 'FREE WEB FORM RESULT' }), el('h2', { class: 'so-display', text: tool.name }), st.job ? el('p', { text: st.job }) : null]),
-        el('div', { class: 'ft-trades' }, r.scope.map(function (s) { return el('div', { class: 'ft-trade' }, [el('h3', { text: s.trade }), ul(s.lines)]); })),
-        st.notes ? el('div', { class: 'ft-trade' }, [el('h3', { text: 'Notes' }), el('p', { class: 'ft-notes', text: st.notes })]) : null,
-        flags.length || todo.length ? el('div', { class: 'ft-check' }, [
-          el('h3', { text: 'Check before you quote' }), flags.length ? ul(flags) : null,
-          todo.length ? el('p', { text: 'Still to confirm: ' + todo.join(', ') + '.' }) : null]) : null,
-        amounts ? el('div', { class: 'ft-two' }, [
-          r.pc.length ? el('div', {}, [el('h3', { text: 'Prime cost items' }), ul(r.pc)]) : null,
-          r.ps.length ? el('div', {}, [el('h3', { text: 'Provisional sums' }), ul(r.ps)]) : null]) : null,
-        el('div', { class: 'ft-ex' }, [el('h3', { text: 'Not included' }), ul(r.ex)]),
-        el('details', { class: 'ft-missed' }, [el('summary', { text: 'Commonly missed items' }), ul(tool.missed)]),
+        slot('Your site photo goes here', 'Photos are part of the ScopeSnap app', 'ft-cover'),
+        el('div', { class: 'ft-rep-head' }, [el('p', { class: 'ft-eye', text: 'Scope of works · Free version' }), el('h2', { text: title }), st.job ? el('p', { text: st.job }) : null, st.client ? el('p', { text: 'Prepared for ' + st.client }) : null]),
+        el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'Work to be included' })].concat(r.scope.map(function (s) { return el('div', {}, [el('h4', { text: s.trade }), ul(s.lines)]); }))),
+        el('h3', { class: 'ft-eye', text: 'Site photographs' }),
+        el('div', { class: 'ft-slots' }, [1, 2, 3].map(function () { return slot('Site photo', 'In the app'); })),
+        st.notes ? el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'Site notes' }), el('p', { class: 'ft-notes', text: st.notes })]) : null,
+        flags.length ? el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'Check before you quote' }), ul(flags)]) : null,
+        todo.length ? el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'To confirm' }), el('p', { text: todo.join(', ') + '.' })]) : null,
+        el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'Exclusions' }), ul(r.ex)]),
+        el('div', { class: 'ft-inapp' }, [
+          el('h3', { text: 'In the ScopeSnap app' }), el('p', { text: 'Not part of this free form:' }),
+          el('ul', {}, IN_APP.map(function (x) { return el('li', {}, [el('strong', { text: x[0] }), el('span', { text: x[1].charAt(0).toUpperCase() + x[1].slice(1) })]); }))]),
         el('div', { class: 'ft-teaser' }, [
           el('img', { src: '/free-tools/price-guide-blur.jpg', width: 1200, height: 520, alt: 'Blurred example of a ScopeSnap price guide', loading: 'lazy' }),
           el('div', {}, [el('strong', { text: 'Price guide' }), el('span', { text: 'Included with your ScopeSnap subscription' }), el('small', { text: 'Example image only. This job has not been priced.' })])]),
         el('div', { class: 'ft-actions' }, [pdf[0], again]), pdf[1],
         el('p', { class: 'ft-small', text: 'You can change your answers above and update this scope without using another free go. Guide only: check everything before you quote.' }),
-        el('div', { class: 'ft-upsell' }, [el('h3', { text: 'The app does far more than this.' }), el('p', { text: 'This is a basic list from a form. The ScopeSnap app drafts the scope from your photos, voice notes and measurements, then makes client and internal reports with your logo.' }), el('p', {}, [el('a', { class: 'pg-link', href: '#real-app', text: 'See the real app ↓' })]), ctas('result')])
+        el('div', { class: 'ft-upsell' }, [el('h3', { text: 'The app does far more than this.' }), el('p', { text: 'This is a basic list from a form. The ScopeSnap app drafts the scope from your photos, voice notes and measurements, then makes client and internal reports with your photos and logo.' }), el('p', {}, [el('a', { class: 'pg-link', href: '#real-app', text: 'See the real app ↓' })]), ctas('result')])
       ]);
       out.replaceChildren(box); show(box);
     }
@@ -271,8 +395,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var a = answers(), any = Object.keys(a).some(function (k) { return !F.open(a[k]); });
-      var need = KIND === 'general' && !(a.trades || []).length;
-      warn.textContent = !any ? 'Answer a few questions first.' : need ? 'Pick at least one type of work first.' : '';
+      warn.textContent = !any ? 'Answer a few questions first.' : '';
       if (warn.textContent) return;
       if (!st.counted) {
         if (uses() >= LIMIT) { gate(); return; }
@@ -282,7 +405,10 @@
     });
     var warn = el('p', { class: 'ft-msg', role: 'alert' });
     var go = el('button', { type: 'submit', class: 'btn-primary ft-go', text: st.counted ? 'Update my scope' : 'Create my scope' });
-    form.append.apply(form, [field('ftJob', 'Job name or address (optional)', st.job, function (v) { st.job = v; save(); })]
+    form.append.apply(form, [el('div', { class: 'ft-pair' }, [
+        field('ftBiz', 'Your business name (optional)', st.biz, function (v) { st.biz = v; save(); }),
+        field('ftClient', 'Client name (optional)', st.client, function (v) { st.client = v; save(); })]),
+      field('ftJob', 'Job address (optional)', st.job, function (v) { st.job = v; save(); })]
       .concat(tool.groups.map(function (g, i) {
         return el('section', { class: 'ft-group' }, [el('h3', {}, [el('span', { class: 'so-mono', text: '0' + (i + 1) }), g.title]), g.empty ? el('p', { class: 'ft-empty', 'data-g': i, text: g.empty }) : null].concat(g.q.map(question)));
       }))

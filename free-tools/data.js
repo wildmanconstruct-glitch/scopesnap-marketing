@@ -71,10 +71,8 @@
     ],
     build: function (a) {
       var s = book(['Preliminaries', 'Demolition', 'Carpentry', 'Plumbing', 'Electrical', 'Wall linings', 'Waterproofing', 'Tiling', 'Vanity and mirror', 'Shower screen', 'Painting', 'Completion']);
-      var pc = [], ps = [];
       var own = a.supply === 'Owner';
       var sup = own ? 'Install owner-supplied ' : 'Supply and install ';
-      var moved = a.layout === 'Move fixtures within room' || a.layout === 'Full reconfigure';
       var newShower = isNew(a.shower), newFloor = a.floor === 'Tiles', newWalls = isNew(a.walls);
       var inWall = /in-wall/.test(a.toilet || '');
 
@@ -134,27 +132,13 @@
       if (a.paint === 'Yes') s.add('Painting', 'Prepare and paint ceiling, untiled walls, door and trims.');
       s.add('Completion', 'Test all plumbing and electrical fittings, clean and hand over.');
 
-      if (!own) {
-        if (newFloor || newWalls) pc.push('Tiles (supply rate per m²)');
-        if (isNew(a.vanity)) pc.push('Vanity and top');
-        if (isNew(a.toilet)) pc.push('Toilet suite');
-        if (isNew(a.bath)) pc.push('Bath');
-        if (newShower || isNew(a.vanity) || isNew(a.bath)) pc.push('Tapware and shower fittings');
-        if (isNew(a.mirror)) pc.push('Mirror or mirror cabinet');
-        if (lights.length) pc.push('Light fittings');
-        if (a.rail === 'Yes') pc.push('Heated towel rail');
-        pc.push('Accessories (hooks, rails, toilet roll holder)');
-      }
-      if (moved || a.plumbing === 'Yes') ps.push('Plumbing relocation under floor or slab');
-      ps.push('Repairs to framing or floor found after strip-out');
-      if (a.era === 'Pre-1950' || a.era === '1950 to 1990') ps.push('Asbestos testing and removal');
 
       var ex = ['Work outside the bathroom, apart from making good where listed'];
       if (own) ex.push('Supply of fixtures and tiles (by owner)');
       if (a.paint === 'No') ex.push('Painting');
       if (a.elec === 'No') ex.push('Electrical work, apart from items listed');
       if (a.plumbing === 'No') ex.push('Moving plumbing points');
-      return { scope: s.list(), pc: pc, ps: ps, ex: ex };
+      return { scope: s.list(), ex: ex };
     },
     flags: function (a) {
       var f = [];
@@ -166,8 +150,7 @@
       if (a.supply === 'Owner' || a.supply === 'Mixed') f.push('Owner-supplied items: confirm who carries delivery dates, breakages and warranty.');
       if (a.era === 'Pre-1950' || a.era === '1950 to 1990') f.push(asbestos);
       return f;
-    },
-    missed: ['Straightening walls and floors after strip-out', 'Moving the floor waste', 'Exhaust ducting run and where it exits', 'Door height or undercut after the new floor goes in', 'Making good adjoining rooms', 'Hot water capacity', 'Switchboard upgrade', 'Temporary bathroom while work is on', 'Skip location, access and parking']
+    }
   };
 
   /* ───────────── KITCHEN ───────────── */
@@ -206,7 +189,6 @@
     ],
     build: function (a) {
       var s = book(['Preliminaries', 'Demolition', 'Carpentry', 'Plumbing and gas', 'Electrical', 'Wall linings', 'Cabinetry', 'Benchtops', 'Splashback', 'Flooring', 'Appliances', 'Painting', 'Completion']);
-      var pc = [], ps = [];
       var apps = (a.apps || []).filter(isNew);
       var newCab = a.cab === 'New cabinetry', newBench = isNew(a.bench), newSplash = isNew(a.splash), newFloor = isNew(a.floor);
       var moved = a.layout === 'Change within this room' || a.layout === 'Relocate kitchen';
@@ -257,23 +239,12 @@
       if (a.paint === 'Yes') s.add('Painting', 'Prepare and paint ceiling, walls and trims.');
       s.add('Completion', 'Test all plumbing, gas, electrical and appliances, clean and hand over.');
 
-      if (newCab) pc.push('Cabinet handles');
-      if (newBench) pc.push('Benchtop material');
-      if (newSplash) pc.push('Splashback material');
-      if (isNew(a.sink) || isNew(a.tap)) pc.push('Sink and tapware');
-      if (apps.length && a.appsby !== 'Owner') pc.push('Appliances');
-      if (newFloor) pc.push('Floor finish (supply rate per m²)');
-      if (lights.length) pc.push('Light fittings');
-      if (moved) ps.push('Service relocation under floor or slab');
-      ps.push('Repairs to walls or floor found after strip-out');
-      if (a.elec !== 'No') ps.push('Switchboard upgrade if required');
-      if (a.era === 'Pre-1950' || a.era === '1950 to 1990') ps.push('Asbestos testing and removal');
       var ex = ['Work outside the kitchen, apart from making good where listed'];
       if (apps.length && a.appsby === 'Owner') ex.push('Supply of appliances (by owner)');
       if (a.paint === 'No') ex.push('Painting');
       if (a.elec === 'No') ex.push('Electrical work, apart from items listed');
       if (a.plumbing === 'No') ex.push('Moving plumbing points');
-      return { scope: s.list(), pc: pc, ps: ps, ex: ex };
+      return { scope: s.list(), ex: ex };
     },
     flags: function (a) {
       var f = [];
@@ -286,85 +257,7 @@
       if (a.cab === 'Keep existing cabinetry' && isNew(a.floor)) f.push('New floor with existing cabinetry: confirm whether flooring runs under or up to the cabinets.');
       if (a.era === 'Pre-1950' || a.era === '1950 to 1990') f.push(asbestos);
       return f;
-    },
-    missed: ['Switchboard capacity', 'Capping off old gas or water points', 'Flooring missing under old cabinets', 'Wall repairs after splashback removal', 'Bulkheads and cornices', 'Benchtop access and lifting', 'Water point for the fridge', 'Appliance delivery and disposal of old ones', 'Temporary kitchen while work is on']
-  };
-
-  /* ───────────── GENERAL ───────────── */
-  var WORK = {
-    'Demolition': [['Internal strip-out', 'Strip out internal linings, fixtures and fittings to the work area.'], ['Remove walls', 'Remove walls as marked on plan or agreed on site.'], ['Remove floor finishes', 'Remove existing floor finishes and prepare for new.'], ['External demolition', 'Demolish external structures as agreed.'], ['Waste removal', 'Remove demolition waste from site.']],
-    'Site works and concrete': [['Excavation', 'Excavate and prepare site to required levels.'], ['Footings', 'Form and pour footings to engineer\'s details.'], ['Concrete slab', 'Form, reinforce and pour slab to engineer\'s details.'], ['Drainage', 'Install site drainage and connect to an approved discharge point.'], ['Retaining', 'Build retaining walls to approved details.']],
-    'Framing and structure': [['Wall framing', 'Supply and install wall framing.'], ['Floor framing', 'Supply and install floor framing.'], ['Roof framing', 'Supply and install roof framing or trusses.'], ['Structural beams', 'Install structural beams and supports to engineer\'s details, with temporary propping.']],
-    'Roofing': [['New roof covering', 'Supply and install new roof covering, insulation blanket and flashings.'], ['Roof repairs', 'Repair existing roof and replace damaged sections.'], ['Gutters and downpipes', 'Supply and install gutters and downpipes, connected to stormwater.'], ['Fascia and eaves', 'Replace or install fascia and eaves linings.']],
-    'External walls': [['Cladding', 'Supply and install external cladding with wrap, flashings and trims.'], ['Brickwork', 'Supply and lay brickwork, including ties and flashings.'], ['Render', 'Prepare and render external walls.']],
-    'Windows and doors': [['New windows', 'Supply and install new windows, flashed and sealed.'], ['External doors', 'Supply and install external doors, frames and hardware.'], ['Internal doors', 'Supply and install internal doors, jambs and hardware.'], ['Sliding or stacker doors', 'Supply and install sliding or stacker doors, including head support as required.']],
-    'Plumbing and gas': [['Rough-in', 'Complete plumbing rough-in to new fixtures.'], ['Fit-off', 'Fit off plumbing fixtures and tapware.'], ['Hot water unit', 'Supply and install hot water unit.'], ['Gas work', 'Complete gas work by a licensed gas fitter.'], ['Sewer or septic', 'Connect to sewer or on-site wastewater system.']],
-    'Electrical': [['Rough-in', 'Complete electrical rough-in.'], ['Lights and power', 'Supply and install lights, switches and power points.'], ['Switchboard upgrade', 'Upgrade switchboard to suit the new work.'], ['Data and TV', 'Install data and TV points.'], ['Smoke alarms', 'Supply and install smoke alarms as required.']],
-    'Heating and cooling': [['Split system', 'Supply and install split system air conditioning.'], ['Ducted system', 'Supply and install ducted heating and cooling.'], ['Extend existing system', 'Extend existing ducted system to new areas, subject to capacity.']],
-    'Insulation and linings': [['Insulation', 'Supply and install wall and ceiling insulation.'], ['Plasterboard', 'Supply and install plasterboard, set and sand ready for paint.'], ['Cornice', 'Supply and install cornice to match or as selected.'], ['Skirting and architraves', 'Supply and install skirting and architraves.']],
-    'Wet areas': [['Waterproofing', 'Waterproof wet areas by a suitably licensed applicator and provide a certificate or statement.'], ['Wall tiling', 'Tile wet area walls as selected.'], ['Floor tiling', 'Prepare, screed to falls and tile wet area floors.'], ['Bathroom fit-out', 'Supply and install vanity, toilet, shower screen and accessories.']],
-    'Kitchen and joinery': [['Kitchen cabinetry', 'Supply and install kitchen cabinetry.'], ['Benchtops', 'Template, supply and install benchtops.'], ['Laundry cabinetry', 'Supply and install laundry cabinetry.'], ['Robes and storage', 'Supply and install robes and built-in storage.']],
-    'Flooring': [['Timber or hybrid', 'Prepare subfloor and lay timber or hybrid flooring.'], ['Carpet', 'Supply and lay carpet and underlay.'], ['Tiles', 'Prepare subfloor and lay floor tiles.'], ['Polished concrete', 'Grind, seal and polish concrete floor.']],
-    'Painting': [['Internal painting', 'Prepare and paint ceilings, walls, doors and trims.'], ['External painting', 'Prepare and paint external surfaces.']],
-    'Outdoor': [['Deck', 'Build deck, including footings, framing, boards and fixings.'], ['Pergola or verandah', 'Build pergola or verandah to approved details.'], ['Paving', 'Prepare base and lay paving.'], ['Fencing', 'Supply and install fencing.']]
-  };
-  var TRADES = Object.keys(WORK);
-  var general = {
-    key: 'general',
-    name: 'Scope of works',
-    groups: [
-      { title: 'The job', q: [
-        { id: 'type', l: 'What kind of job is it?', o: ['Renovation', 'Extension', 'Second storey', 'Granny flat', 'New build', 'Shed or garage', 'Deck or outdoor', 'Repairs'] },
-        ERA,
-        { id: 'plans', l: 'Are there plans?', o: ['Approved plans', 'Concept plans', 'No plans yet', TBC] },
-        { id: 'lived', l: 'Will people live there during the work?', o: ['Yes', 'No', TBC] },
-        { id: 'trades', l: 'Which work is involved?', multi: true, plain: true, o: TRADES }
-      ] },
-      { title: 'What each trade is doing', empty: 'Pick the work involved above and the details show here.', q: TRADES.map(function (t, i) {
-        return { id: 't' + i, l: t, multi: true, plain: true, o: WORK[t].map(function (x) { return x[0]; }), when: function (a) { return has(a.trades, t); } };
-      }) }
-    ],
-    build: function (a) {
-      var s = book(['Preliminaries'].concat(TRADES, ['Completion']));
-      var ps = [], pc = [];
-      s.add('Preliminaries', 'Set up site, protect existing areas and allow for site amenities and waste.');
-      if (a.lived === 'Yes') s.add('Preliminaries', 'Keep the home safe and livable during work, with dust control and agreed access.');
-      TRADES.forEach(function (t, i) {
-        if (!has(a.trades, t)) return;
-        var picks = a['t' + i] || [];
-        if (!picks.length) s.add(t, t + ' work included. Details to be confirmed.');
-        WORK[t].forEach(function (x) { if (picks.indexOf(x[0]) >= 0) s.add(t, x[1]); });
-      });
-      s.add('Completion', 'Test services, clean site and hand over with certificates and manuals.');
-      if (has(a.trades, 'Wet areas') || has(a.trades, 'Flooring')) pc.push('Tiles and floor finishes (supply rate per m²)');
-      if (has(a.trades, 'Plumbing and gas') || has(a.trades, 'Wet areas')) pc.push('Plumbing fixtures and tapware');
-      if (has(a.trades, 'Kitchen and joinery')) pc.push('Appliances, benchtops and handles');
-      if (has(a.trades, 'Electrical')) pc.push('Light fittings');
-      if (has(a.trades, 'Windows and doors')) pc.push('Door hardware');
-      if (has(a.trades, 'Site works and concrete')) ps.push('Rock, poor soil or extra excavation');
-      if (has(a.trades, 'Demolition') || a.type === 'Renovation' || a.type === 'Repairs') ps.push('Repairs to hidden damage found after strip-out');
-      if (a.era === 'Pre-1950' || a.era === '1950 to 1990') ps.push('Asbestos testing and removal');
-      var ex = ['Any work not listed in this scope'];
-      if (!has(a.trades, 'Painting')) ex.push('Painting');
-      if (!has(a.trades, 'Electrical')) ex.push('Electrical work');
-      if (!has(a.trades, 'Plumbing and gas')) ex.push('Plumbing and gas work');
-      return { scope: s.list(), pc: pc, ps: ps, ex: ex };
-    },
-    flags: function (a) {
-      var f = [], t = function (n) { return a['t' + TRADES.indexOf(n)]; }, on = function (n) { return has(a.trades, n); };
-      if (on('Demolition') && has(t('Demolition'), 'Remove walls')) f.push('Walls being removed: confirm whether they are load-bearing and whether an engineer is needed.');
-      if (on('Demolition') && has(t('Demolition'), 'Remove walls') && !on('Framing and structure')) f.push('Walls are being removed but no framing or structural work is included.');
-      if (on('Wet areas') && !on('Plumbing and gas')) f.push('Wet areas are included but no plumbing. Confirm which is right.');
-      if (on('Wet areas') && (has(t('Wet areas'), 'Wall tiling') || has(t('Wet areas'), 'Floor tiling')) && !has(t('Wet areas'), 'Waterproofing')) f.push('Wet area tiling is included but waterproofing is not ticked.');
-      if (on('Kitchen and joinery') && !on('Electrical')) f.push('Kitchen or joinery work with no electrical. Confirm power for appliances.');
-      if (on('Heating and cooling') && !on('Electrical')) f.push('Heating and cooling is included but no electrical. Confirm the power supply.');
-      if (['Extension', 'Second storey', 'Granny flat', 'New build'].indexOf(a.type) >= 0 && a.plans !== 'Approved plans') f.push('No approved plans yet: confirm approvals, engineering and energy requirements before pricing.');
-      if (a.type === 'Second storey') f.push('Second storey: confirm an engineer has checked the existing structure.');
-      if (a.lived === 'Yes') f.push('Home occupied during work: allow for staging, temporary services and extra clean-up.');
-      if (a.era === 'Pre-1950' || a.era === '1950 to 1990') f.push(asbestos);
-      return f;
-    },
-    missed: ['Permits, engineering and approval fees', 'Skips, tip fees and site clean', 'Scaffold, access equipment and parking', 'Matching old finishes to new', 'Making good adjoining areas', 'Switchboard, water or sewer capacity', 'Temporary fencing and weather protection', 'Rock, soil and drainage surprises', 'Supervision and warranty insurance']
+    }
   };
 
   /* ───────────── SITE VISIT CHECKLIST ───────────── */
@@ -385,5 +278,5 @@
     ]
   };
 
-  root.SSFree = { TBC: TBC, KEEP: KEEP, open: open, tools: { bathroom: bathroom, kitchen: kitchen, general: general }, checklist: checklist };
+  root.SSFree = { TBC: TBC, KEEP: KEEP, open: open, tools: { bathroom: bathroom, kitchen: kitchen }, checklist: checklist };
 })(typeof window === 'undefined' ? globalThis : window);
