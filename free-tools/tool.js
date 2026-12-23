@@ -11,7 +11,7 @@
   var IN_APP = [
     ['Site photos', 'take them on site and they go into each room of the report.'],
     ['Voice notes and measurements', 'talk and measure as you walk, and it drafts the scope for you.'],
-    ['Your logo and every room', 'one branded report for the whole job, plus an internal report.'],
+    ['Your name, logo and client', 'one branded report covering every room, plus an internal report.'],
     ['PC items and provisional sums', 'the allowances you record on the job are listed in your reports.'],
     ['Costs builders miss', 'the price guide checks for things like site setup, waste, insurance, approvals and asbestos.'],
     ['AI price guide', 'low, likely and high for each line, using your own margin and on-costs.']
@@ -131,7 +131,7 @@
         doc.line(cx - 2 * k, cy - 3 * k, cx - 1.2 * k, cy - 4.4 * k); doc.line(cx - 1.2 * k, cy - 4.4 * k, cx + 1.2 * k, cy - 4.4 * k); doc.line(cx + 1.2 * k, cy - 4.4 * k, cx + 2 * k, cy - 3 * k);
       }
       function page() {
-        doc.addPage(); write(d.biz || 'Scope of works', L, 14, 9.2, true); write('FREE VERSION', R, 14, 7.2, false, MUTED, 'right'); hair(18); y = TOP + 3;
+        doc.addPage(); write('Scope of works', L, 14, 9.2, true); write('FREE VERSION', R, 14, 7.2, false, MUTED, 'right'); hair(18); y = TOP + 3;
       }
       function room(h) { if (y + h > BOTTOM) page(); }
       function eyebrow(t, keep) { room(12 + keep); write(t.toUpperCase(), L, y, 8.2, true, COPPER); y += 7; }
@@ -189,7 +189,7 @@
       /* Cover */
       doc.setFillColor(236, 233, 228); doc.rect(0, 0, 210, 106, 'F'); camera(105, 45, 1.9);
       write('Your site photo goes here', 105, 65, 12, true, MUTED, 'center'); write('Photos are part of the ScopeSnap app', 105, 71, 9.2, false, MUTED, 'center');
-      write(d.biz || 'Your business name', L, 121, 15, true, d.biz ? INK : FAINT);
+      write('Your business name', L, 119, 15, true, FAINT); write('In the ScopeSnap app', L, 123.6, 7.2, false, MUTED);
       doc.setDrawColor.apply(doc, FAINT); doc.setLineWidth(0.25); doc.setLineDashPattern([1.2, 1.2], 0); doc.roundedRect(146, 112, 48, 13, 1.5, 1.5, 'S'); doc.setLineDashPattern([], 0);
       write('YOUR LOGO', 170, 117.6, 7.6, true, MUTED, 'center'); write('In the ScopeSnap app', 170, 121.6, 7.2, false, MUTED, 'center');
       y = 133; doc.setFillColor.apply(doc, COPPER); doc.rect(L, y - 7, 13, 1.4, 'F');
@@ -197,8 +197,8 @@
       write(d.title, L, y, 25, true); y += 11.7;
       if (d.job) wrap(d.job, W, 10).slice(0, 2).forEach(function (l) { write(l, L, y, 10); y += 5; });
       hair(y + 3); y += 14;
-      var facts = [['Prepared for', d.client], ['Prepared by', d.biz], ['Issued', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })], ['Area', d.area]].filter(function (f) { return f[1]; });
-      facts.forEach(function (f, i) { var x = L + (i % 2) * 89, fy = y + Math.floor(i / 2) * 16; write(f[0].toUpperCase(), x, fy, 7.6, true, MUTED); write(wrap(f[1], 82, 9.2, true)[0], x, fy + 5, 9.2, true); });
+      var facts = [['Prepared for', 'Client name', true], ['Prepared by', 'Your business name', true], ['Issued', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })], ['Area', d.area]].filter(function (f) { return f[1]; });
+      facts.forEach(function (f, i) { var x = L + (i % 2) * 89, fy = y + Math.floor(i / 2) * 16; write(f[0].toUpperCase(), x, fy, 7.6, true, MUTED); write(wrap(f[1], 82, 9.2, true)[0], x, fy + 5, 9.2, true, f[2] ? FAINT : INK); if (f[2]) write('In the ScopeSnap app', x, fy + 8.6, 7.2, false, MUTED); });
       y += Math.ceil(facts.length / 2) * 16 + 2;
       doc.setFillColor.apply(doc, WASH); doc.roundedRect(L, y, W, 16, 2, 2, 'F'); doc.setFillColor.apply(doc, COPPER); doc.rect(L, y, 2.1, 16, 'F');
       write('Scope for review before quoting. This is not a quotation or contract.', L + 7, y + 9, 8.5);
@@ -232,6 +232,12 @@
       write('Try it free for 14 days. No credit card.', L, y, 14, true); y += 7; write('scopesnap.com.au', L, y, 10, true, COPPER); doc.link(L, y - 5, 45, 8, { url: 'https://scopesnap.com.au/' });
 
       var n = doc.getNumberOfPages();
+      /* Light enough to read through, clear enough that it isn't sent on as a finished report. */
+      for (var m = 1; m <= n; m++) {
+        doc.setPage(m); doc.saveGraphicsState(); doc.setGState(new doc.GState({ opacity: 0.13 }));
+        font(64, true, COPPER); doc.text('FREE VERSION', 118, 178, { align: 'center', angle: 50 });
+        doc.restoreGraphicsState();
+      }
       for (var p = 2; p <= n; p++) { doc.setPage(p); hair(284); write('Made with the free tool at scopesnap.com.au', L, 289, 7.2, false, MUTED); write('SCOPE ONLY · NOT A QUOTATION   ' + p + ' / ' + n, R, 289, 7.2, false, MUTED, 'right'); }
       doc.save(file); track('pdf');
     });
@@ -301,7 +307,7 @@
 
   /* ── GENERATORS ── */
   function generator() {
-    var tool = F.tools[KIND], st = get(SAVE, null) || { biz: '', client: '', job: '', notes: '', a: {} };
+    var tool = F.tools[KIND], st = get(SAVE, null) || { job: '', notes: '', a: {} };
     var form = el('form', { class: 'ft-form', novalidate: true }), out = el('div', { class: 'ft-out' }), begun = false, blocks = [];
     var save = function () { put(SAVE, st); if (!begun) { begun = true; track('start'); } };
     var uses = function () { return get(USES, 0); };
@@ -358,18 +364,19 @@
       tool.groups.forEach(function (g) { g.q.forEach(function (q) { var v = a[q.id], t = Array.isArray(v) ? v.join(', ') : v; if (t && t !== F.TBC) picks.push([{ layout: 'Layout', supply: 'Fixtures and tiles by', plumbing: 'Plumbing work', gas: 'Gas at property' }[q.id] || q.l.replace(/\?$/, '').replace(/ required$/, ''), t]); }); });
       var area = KIND.charAt(0).toUpperCase() + KIND.slice(1), title = area + ' renovation';
       var pdf = pdfButton(function () {
-        return makeReport({ biz: (st.biz || '').trim(), client: (st.client || '').trim(), job: st.job.trim(), notes: st.notes.trim(), title: title, area: area, scope: r.scope, ex: r.ex, flags: flags, todo: todo, picks: picks },
+        return makeReport({ job: st.job.trim(), notes: st.notes.trim(), title: title, area: area, scope: r.scope, ex: r.ex, flags: flags, todo: todo, picks: picks },
           (slug(st.job) ? slug(st.job) + '-' : '') + KIND + '-scope-of-works.pdf');
       });
       function slot(t, sub, cls) {
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
         svg.innerHTML = '<path d="M4 7h3.2l1.6-2.5h6.4L16.8 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="12.8" r="3.6"/>';
-        return el('div', { class: 'ft-slot ' + (cls || '') }, [svg, el('strong', { text: t }), el('span', { text: sub })]);
+        return el('div', { class: 'ft-slot ' + (cls || '') }, [cls === 'ft-name' ? null : svg, el('strong', { text: t }), el('span', { text: sub })]);
       }
       var again = el('button', { type: 'button', class: 'ft-quiet', text: 'Start a new scope', onclick: function () { put(SAVE, null); track('new'); generatorReset(); } });
       var box = el('section', { class: 'ft-result', 'aria-label': 'Your scope of works' }, [
         slot('Your site photo goes here', 'Photos are part of the ScopeSnap app', 'ft-cover'),
-        el('div', { class: 'ft-rep-head' }, [el('p', { class: 'ft-eye', text: 'Scope of works · Free version' }), el('h2', { text: title }), st.job ? el('p', { text: st.job }) : null, st.client ? el('p', { text: 'Prepared for ' + st.client }) : null]),
+        el('div', { class: 'ft-rep-head' }, [el('p', { class: 'ft-eye', text: 'Scope of works · Free version' }), el('h2', { text: title }), st.job ? el('p', { text: st.job }) : null]),
+        el('div', { class: 'ft-names' }, ['Your business name', 'Your logo', 'Client name'].map(function (t) { return slot(t, 'In the app', 'ft-name'); })),
         el('div', { class: 'ft-panelcard' }, [el('h3', { text: 'Work to be included' })].concat(r.scope.map(function (s) { return el('div', {}, [el('h4', { text: s.trade }), ul(s.lines)]); }))),
         el('h3', { class: 'ft-eye', text: 'Site photographs' }),
         el('div', { class: 'ft-slots' }, [1, 2, 3].map(function () { return slot('Site photo', 'In the app'); })),
@@ -405,10 +412,7 @@
     });
     var warn = el('p', { class: 'ft-msg', role: 'alert' });
     var go = el('button', { type: 'submit', class: 'btn-primary ft-go', text: st.counted ? 'Update my scope' : 'Create my scope' });
-    form.append.apply(form, [el('div', { class: 'ft-pair' }, [
-        field('ftBiz', 'Your business name (optional)', st.biz, function (v) { st.biz = v; save(); }),
-        field('ftClient', 'Client name (optional)', st.client, function (v) { st.client = v; save(); })]),
-      field('ftJob', 'Job address (optional)', st.job, function (v) { st.job = v; save(); })]
+    form.append.apply(form, [field('ftJob', 'Job address (optional)', st.job, function (v) { st.job = v; save(); })]
       .concat(tool.groups.map(function (g, i) {
         return el('section', { class: 'ft-group' }, [el('h3', {}, [el('span', { class: 'so-mono', text: '0' + (i + 1) }), g.title]), g.empty ? el('p', { class: 'ft-empty', 'data-g': i, text: g.empty }) : null].concat(g.q.map(question)));
       }))
