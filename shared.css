@@ -1266,3 +1266,15 @@ blockquote { font-family: var(--ff-h); font-size: clamp(20px,2.5vw,28px); font-w
 .login-pop a:hover, .login-pop a:focus-visible { background: rgba(196,154,60,.12); }
 .login-pop strong { font-size: 14px; font-weight: 600; color: #f2ece4; }
 .login-pop span { font-size: 12.5px; color: var(--muted); }
+
+/* Free tools menu */
+.tools-menu .login-pop { right: auto; left: -14px; }
+.tools-menu .login-pop a[aria-current] strong { color: var(--gold); }
+.mobile-menu { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); overflow-y: auto; }
+.mobile-menu .menu-label { display: block; padding: 13px 0 3px; color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.mobile-menu .menu-sub { padding-left: 14px; }
+.nav-links > li { white-space: nowrap; }
+.tools-menu .login-pop { white-space: normal; }
+/* Tablets use the phone menu: the full menu no longer fits beside the logo and trial button. */
+@media (min-width: 768px) and (max-width: 979px) { .nav-links { display: none; } .menu-btn { display: flex; } .nav-cta { margin-left: auto; } .mobile-menu { left: auto; right: 40px; width: 340px; } }
+@media (min-width: 980px) and (max-width: 1120px) { .nav-links { gap: 18px; } .nav-inner { gap: 14px; } }
