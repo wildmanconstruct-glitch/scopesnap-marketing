@@ -72,7 +72,7 @@ textarea.ft-input { resize: vertical; }
 .ft-sample { max-width: 860px; margin-top: 8px; }
 .ft-related { padding: 80px 0; background: #ece8e0; }
 .ft-related h2 { margin: 14px 0 30px; color: #141413; }
-.ft-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(20,20,19,.16); border: 1px solid rgba(20,20,19,.16); }
+.ft-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(20,20,19,.16); border: 1px solid rgba(20,20,19,.16); }
 .ft-links a { display: block; padding: 24px; background: #f6f3ed; text-decoration: none; color: #141413; }
 .ft-links a:hover { background: #fff; }
 .ft-links strong { display: block; margin-bottom: 6px; font-size: 18px; }
@@ -168,3 +168,20 @@ textarea.ft-input { resize: vertical; }
 .ft-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
 .ft-names .ft-slot { padding: 14px 8px; background: none; border: 1px dashed #847d75; }
 @media (max-width: 767px) { .ft-names { gap: 8px; } .ft-names .ft-slot { font-size: 12px; } }
+
+/* Quote template page */
+.ft-hero .qt-meta { margin: 0; }
+.qt-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 920px; }
+.qt-pages img { display: block; width: 100%; height: auto; border: 1px solid #cfcac0; box-shadow: 0 16px 36px rgba(20,20,19,.14); }
+.qt-example { max-width: 760px; margin-top: 72px; }
+.qt-example h2 { margin: 0 0 18px; color: #141413; }
+.qt-example h2 span { color: #b07a2f; }
+.qt-example p, .qt-lead { font-size: 17px; line-height: 1.65; color: #3a3731; }
+.qt-lead { max-width: 640px; margin: -16px 0 38px; }
+.qt-example table { width: 100%; margin: 26px 0; border-collapse: collapse; background: #fbf9f5; color: #26241f; font-variant-numeric: tabular-nums; }
+.qt-example caption { padding-bottom: 10px; text-align: left; font-size: 14px; color: #5f5b53; }
+.qt-example th, .qt-example td { padding: 13px 16px; border-bottom: 1px solid #ddd7cc; text-align: left; font-size: 16px; font-weight: 400; line-height: 1.4; }
+.qt-example td { text-align: right; white-space: nowrap; }
+.qt-example .qt-total th, .qt-example .qt-total td { background: #141413; color: #f2ece4; font-weight: 700; font-size: 18px; }
+.qt-example .qt-sub th, .qt-example .qt-sub td { font-weight: 700; border-bottom: 0; }
+@media (max-width: 767px) { .qt-pages { gap: 12px; } .qt-example { margin-top: 48px; } .qt-example p, .qt-lead { font-size: 16px; } .qt-example th, .qt-example td { padding: 12px 11px; font-size: 15px; } .qt-lead { margin-top: -10px; } }
